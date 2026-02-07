@@ -1,0 +1,326 @@
+{% comment %}
+  Section: Final CTA
+  "Ready to Last Longer & Feel Stronger?" — gradient hero with multiple CTAs
+{% endcomment %}
+
+<section class="so-final-cta">
+  <div class="so-final-cta__overlay"></div>
+
+  {%- if section.settings.bg_image != blank -%}
+    <div class="so-final-cta__floating-logos">
+      <img src="{{ section.settings.bg_image | image_url: width: 160 }}" alt="" class="so-final-cta__logo so-float" />
+      <img src="{{ section.settings.bg_image | image_url: width: 128 }}" alt="" class="so-final-cta__logo so-pulse-slow" style="animation-delay: 0.5s;" />
+      <img src="{{ section.settings.bg_image | image_url: width: 96 }}" alt="" class="so-final-cta__logo so-float" style="animation-delay: 1s;" />
+      <img src="{{ section.settings.bg_image | image_url: width: 144 }}" alt="" class="so-final-cta__logo so-pulse-slow" style="animation-delay: 1.5s;" />
+      <img src="{{ section.settings.bg_image | image_url: width: 80 }}" alt="" class="so-final-cta__logo so-float" style="animation-delay: 2s;" />
+      <img src="{{ section.settings.bg_image | image_url: width: 176 }}" alt="" class="so-final-cta__logo so-pulse-slow" style="animation-delay: 0.75s;" />
+    </div>
+  {%- endif -%}
+
+  <div class="so-container so-final-cta__wrap">
+    <div class="so-final-cta__content">
+      <!-- Heading -->
+      <h2 class="so-reveal">{{ section.settings.heading | default: 'Ready to Last Longer & Feel Stronger?' }}</h2>
+      <p class="so-final-cta__sub so-reveal" data-delay="100">
+        {{ section.settings.subheading | default: 'Join 100,000+ satisfied customers. <strong>Free shipping</strong> on all orders over $40!' }}
+      </p>
+
+      <!-- Category CTAs -->
+      <div class="so-final-cta__buttons so-reveal" data-delay="200">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'cta_button' -%}
+            <a href="{{ block.settings.link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--white so-btn--lg so-final-cta__btn" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <!-- Featured Product -->
+      {%- if section.settings.featured_product_name != blank -%}
+        <div class="so-final-cta__featured so-reveal" data-delay="300">
+          <p class="so-final-cta__featured-label">{{ section.settings.featured_label | default: 'Or start with our #1 Bestseller:' }}</p>
+          <div class="so-final-cta__featured-card">
+            <span class="so-final-cta__featured-name">
+              {{ section.settings.featured_product_name }} - {{ section.settings.featured_product_price }}
+            </span>
+            <a href="{{ section.settings.featured_product_link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--primary">
+              {{ section.settings.featured_cta_text | default: 'Add to Cart →' }}
+            </a>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Blog Link -->
+      {%- if section.settings.blog_link != blank -%}
+        <div class="so-final-cta__blog so-reveal" data-delay="400">
+          <p>Still learning?</p>
+          <a href="{{ section.settings.blog_link }}" target="_blank" rel="noopener noreferrer" class="so-final-cta__blog-link">
+            {{ section.settings.blog_text | default: 'Read Our Blog →' }}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .so-final-cta {
+    padding: 3rem 1rem 5rem;
+    background: linear-gradient(135deg, var(--so-primary), var(--so-primary-glow), var(--so-primary-dark));
+    position: relative;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) { .so-final-cta { padding: 5rem 1rem 8rem; } }
+  @media (min-width: 1024px) { .so-final-cta { padding: 8rem 1rem; } }
+
+  .so-final-cta__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+  }
+
+  .so-final-cta__floating-logos {
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+  @media (min-width: 768px) { .so-final-cta__floating-logos { opacity: 0.1; } }
+  .so-final-cta__logo {
+    position: absolute;
+  }
+  .so-final-cta__logo:nth-child(1) { top: 5rem; left: 25%; width: 6rem; height: 6rem; }
+  .so-final-cta__logo:nth-child(2) { bottom: 2.5rem; right: 25%; width: 5rem; height: 5rem; }
+  .so-final-cta__logo:nth-child(3) { top: 33%; right: 2.5rem; width: 4rem; height: 4rem; }
+  .so-final-cta__logo:nth-child(4) { bottom: 25%; left: 2.5rem; width: 5rem; height: 5rem; }
+  .so-final-cta__logo:nth-child(5) { top: 50%; left: 33%; width: 3rem; height: 3rem; }
+  .so-final-cta__logo:nth-child(6) { bottom: 33%; right: 33%; width: 7rem; height: 7rem; }
+  @media (min-width: 768px) {
+    .so-final-cta__logo:nth-child(1) { width: 8rem; height: 8rem; }
+    .so-final-cta__logo:nth-child(2) { width: 6rem; height: 6rem; }
+    .so-final-cta__logo:nth-child(3) { width: 5rem; height: 5rem; }
+    .so-final-cta__logo:nth-child(4) { width: 7rem; height: 7rem; }
+    .so-final-cta__logo:nth-child(5) { width: 4rem; height: 4rem; }
+    .so-final-cta__logo:nth-child(6) { width: 9rem; height: 9rem; }
+  }
+  @media (min-width: 1024px) {
+    .so-final-cta__logo:nth-child(1) { width: 10rem; height: 10rem; }
+    .so-final-cta__logo:nth-child(2) { width: 8rem; height: 8rem; }
+    .so-final-cta__logo:nth-child(3) { width: 6rem; height: 6rem; }
+    .so-final-cta__logo:nth-child(4) { width: 9rem; height: 9rem; }
+    .so-final-cta__logo:nth-child(5) { width: 5rem; height: 5rem; }
+    .so-final-cta__logo:nth-child(6) { width: 11rem; height: 11rem; }
+  }
+
+  .so-final-cta__wrap {
+    position: relative;
+    z-index: 10;
+    max-width: 75rem;
+  }
+
+  .so-final-cta__content {
+    text-align: center;
+  }
+  .so-final-cta__content h2 {
+    font-size: clamp(1.75rem, 5vw, 4.5rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    margin: 0 0 1rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .so-final-cta__sub {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: #fff;
+    line-height: 1.5;
+    margin: 0 0 2rem;
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  @media (min-width: 768px) { .so-final-cta__sub { margin-bottom: 2.5rem; } }
+
+  .so-final-cta__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  @media (min-width: 768px) {
+    .so-final-cta__buttons { margin-bottom: 2.5rem; gap: 1rem; }
+  }
+  .so-final-cta__btn { width: 100%; }
+  @media (min-width: 768px) {
+    .so-final-cta__btn { width: auto; }
+    .so-final-cta__buttons {
+      flex-direction: row;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  }
+
+  .so-final-cta__featured {
+    margin-bottom: 2rem;
+  }
+  .so-final-cta__featured-label {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    margin: 0 0 0.75rem;
+  }
+  @media (min-width: 768px) { .so-final-cta__featured-label { font-size: 1.125rem; } }
+  .so-final-cta__featured-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 1.25rem 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 2px solid #fff;
+    width: 100%;
+    max-width: 32rem;
+    margin: 0 auto;
+  }
+  @media (min-width: 640px) {
+    .so-final-cta__featured-card {
+      flex-direction: row;
+      justify-content: center;
+      padding: 1.25rem 2rem;
+    }
+  }
+  .so-final-cta__featured-name {
+    color: var(--so-primary);
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+  @media (min-width: 768px) {
+    .so-final-cta__featured-name { font-size: 1.25rem; }
+  }
+
+  .so-final-cta__blog { }
+  .so-final-cta__blog p {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    margin: 0 0 0.5rem;
+  }
+  @media (min-width: 768px) { .so-final-cta__blog p { font-size: 1.125rem; } }
+  .so-final-cta__blog-link {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: color 0.3s, transform 0.3s;
+    display: inline-block;
+  }
+  @media (min-width: 768px) { .so-final-cta__blog-link { font-size: 1.125rem; } }
+  .so-final-cta__blog-link:hover {
+    color: var(--so-accent-yellow);
+    transform: scale(1.05);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Final CTA",
+  "tag": "section",
+  "class": "so-final-cta-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ready to Last Longer & Feel Stronger?"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "<p>Join 100,000+ satisfied customers. <strong>Free shipping</strong> on all orders over $40!</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Floating background logo"
+    },
+    {
+      "type": "text",
+      "id": "featured_label",
+      "label": "Featured product label",
+      "default": "Or start with our #1 Bestseller:"
+    },
+    {
+      "type": "text",
+      "id": "featured_product_name",
+      "label": "Featured product name",
+      "default": "Ring O"
+    },
+    {
+      "type": "text",
+      "id": "featured_product_price",
+      "label": "Featured product price",
+      "default": "$2.99"
+    },
+    {
+      "type": "url",
+      "id": "featured_product_link",
+      "label": "Featured product link"
+    },
+    {
+      "type": "text",
+      "id": "featured_cta_text",
+      "label": "Featured CTA text",
+      "default": "Add to Cart →"
+    },
+    {
+      "type": "url",
+      "id": "blog_link",
+      "label": "Blog link"
+    },
+    {
+      "type": "text",
+      "id": "blog_text",
+      "label": "Blog link text",
+      "default": "Read Our Blog →"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "cta_button",
+      "name": "CTA Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Button text",
+          "default": "Shop Vibrating Rings →"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Final CTA",
+      "blocks": [
+        { "type": "cta_button", "settings": { "text": "Shop Vibrating Rings →" } },
+        { "type": "cta_button", "settings": { "text": "Shop Rechargeable Rings →" } },
+        { "type": "cta_button", "settings": { "text": "Shop Non-Vibrating Rings →" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

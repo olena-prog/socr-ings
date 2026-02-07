@@ -1,0 +1,323 @@
+/* ============================================
+   SCREAMING O LANDING PAGE - SHARED STYLES
+   For Shopify Aurora Theme
+   ============================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --so-primary: #8d0404;
+  --so-primary-glow: #a51b1b;
+  --so-primary-dark: #6b0303;
+  --so-primary-light: #fef2f2;
+  --so-accent-yellow: #FFB700;
+  --so-accent-orange: #FF8C00;
+  --so-accent-green: #22c55e;
+  --so-bright-red: #dc2626;
+  --so-bright-red-glow: #ef4444;
+  --so-bright-red-light: #f87171;
+  --so-foreground: #1a1a2e;
+  --so-muted: #6b7280;
+  --so-border: #e5e7eb;
+  --so-card-bg: #ffffff;
+  --so-radius: 1.5rem;
+}
+
+/* ---------- Base Resets ---------- */
+.so-landing * { box-sizing: border-box; }
+.so-landing img { max-width: 100%; height: auto; }
+
+/* ---------- Utility Classes ---------- */
+.so-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.so-hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.so-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.so-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  line-height: 1.2;
+}
+.so-btn:hover { transform: scale(1.05); }
+
+.so-btn--primary {
+  background: var(--so-accent-yellow);
+  color: #1a1a2e;
+  border: 2px solid #1a1a2e;
+  border-radius: 9999px;
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 800;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+.so-btn--primary:hover {
+  background: var(--so-accent-orange);
+}
+
+.so-btn--secondary {
+  background: var(--so-primary);
+  color: #fff;
+  border-radius: 9999px;
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+.so-btn--secondary:hover {
+  background: var(--so-primary-dark);
+}
+
+.so-btn--white {
+  background: #fff;
+  color: var(--so-primary);
+  border-radius: 9999px;
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+.so-btn--white:hover {
+  background: var(--so-accent-yellow);
+  color: #1a1a2e;
+}
+
+.so-btn--outline {
+  background: rgba(255,255,255,0.9);
+  color: var(--so-primary);
+  border: 3px solid #fff;
+  border-radius: 9999px;
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.so-btn--outline:hover {
+  background: #fff;
+}
+
+.so-btn--lg {
+  padding: 1rem 2.5rem;
+  font-size: 1.125rem;
+}
+
+/* ---------- Badge ---------- */
+.so-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ---------- Card ---------- */
+.so-card {
+  background: var(--so-card-bg);
+  border-radius: var(--so-radius);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ---------- Stars ---------- */
+.so-stars {
+  display: inline-flex;
+  gap: 2px;
+}
+.so-stars svg {
+  width: 1rem;
+  height: 1rem;
+  fill: var(--so-accent-yellow);
+  color: var(--so-accent-yellow);
+}
+
+/* ---------- Section Heading ---------- */
+.so-section-heading {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.so-section-heading h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 0.75rem;
+}
+.so-section-heading p {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--so-muted);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ---------- Scroll Reveal Animation ---------- */
+.so-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.so-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Blob Shape ---------- */
+.so-blob {
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  animation: so-blob-morph 8s ease-in-out infinite;
+}
+@keyframes so-blob-morph {
+  0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  50% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+}
+
+/* ---------- Float Animation ---------- */
+@keyframes so-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+.so-float { animation: so-float 4s ease-in-out infinite; }
+
+/* ---------- Pulse Slow ---------- */
+@keyframes so-pulse-slow {
+  0%, 100% { opacity: 0.05; transform: scale(1); }
+  50% { opacity: 0.12; transform: scale(1.05); }
+}
+.so-pulse-slow { animation: so-pulse-slow 6s ease-in-out infinite; }
+
+/* ---------- Responsive Grid Helpers ---------- */
+.so-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .so-grid-2 { grid-template-columns: repeat(2, 1fr); }
+}
+
+.so-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .so-grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .so-grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Carousel / Swiper Override ---------- */
+.so-carousel {
+  position: relative;
+  overflow: hidden;
+}
+.so-carousel-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 1rem 0;
+}
+.so-carousel-track::-webkit-scrollbar { display: none; }
+.so-carousel-track > * {
+  scroll-snap-align: start;
+  flex: 0 0 85%;
+}
+@media (min-width: 768px) {
+  .so-carousel-track > * { flex: 0 0 48%; }
+}
+@media (min-width: 1024px) {
+  .so-carousel-track > * { flex: 0 0 32%; }
+}
+
+/* ---------- Accordion (FAQ) ---------- */
+.so-accordion-item {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 0 1.5rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 1rem;
+}
+.so-accordion-item:hover {
+  border-color: rgba(141, 4, 4, 0.3);
+}
+.so-accordion-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1.25rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: left;
+  color: var(--so-foreground);
+  transition: color 0.3s;
+}
+.so-accordion-trigger:hover { color: var(--so-primary); }
+.so-accordion-trigger svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+.so-accordion-item.is-open .so-accordion-trigger svg {
+  transform: rotate(180deg);
+}
+.so-accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+.so-accordion-item.is-open .so-accordion-content {
+  max-height: 500px;
+  padding-bottom: 1.25rem;
+}
+.so-accordion-content p {
+  color: var(--so-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ---------- Check Icon Inline SVG Helper ---------- */
+.so-check-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 3;
+  fill: none;
+}
+
+/* ============================================
+   RESPONSIVE OVERRIDES
+   ============================================ */
+@media (min-width: 768px) {
+  .so-container { padding: 0 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .so-container { padding: 0 2rem; }
+}

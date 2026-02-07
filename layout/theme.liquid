@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}{% unless page_title contains shop.name %} – {{ shop.name }}{% endunless %}</title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  {{ 'landing-page.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+
+  <style>
+    /* Base reset for landing page */
+    .so-landing {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--so-foreground);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .so-landing *, .so-landing *::before, .so-landing *::after {
+      box-sizing: border-box;
+    }
+    .so-landing img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .so-landing a {
+      color: inherit;
+    }
+    .so-landing h1, .so-landing h2, .so-landing h3, .so-landing h4, .so-landing h5, .so-landing h6 {
+      margin: 0;
+      line-height: 1.1;
+    }
+    .so-landing p {
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body class="so-landing">
+  <div class="min-h-screen">
+    {{ content_for_layout }}
+  </div>
+
+  {{ 'landing-page.js' | asset_url | script_tag }}
+</body>
+</html>

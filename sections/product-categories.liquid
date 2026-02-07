@@ -1,0 +1,266 @@
+{% comment %}
+  Section: Product Categories
+  Three category cards with images, descriptions, and shop buttons
+{% endcomment %}
+
+<section class="so-categories">
+  <div class="so-categories__watermark">SCREAMING O</div>
+
+  <div class="so-container">
+    <!-- Heading -->
+    <div class="so-categories__heading so-reveal">
+      <span class="so-badge" style="background: linear-gradient(135deg, var(--so-primary), var(--so-primary-glow)); color: #fff;">
+        {{ section.settings.badge_text | default: 'CHOOSE YOUR TYPE' }}
+      </span>
+      <h2>{{ section.settings.heading | default: 'Find Your Perfect Ring' }}</h2>
+      <p>{{ section.settings.subheading | default: "Whether you want vibration, simplicity, or something rechargeable, we've got your O" }}</p>
+    </div>
+
+    <!-- Grid -->
+    <div class="so-categories__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'category' -%}
+          <div class="so-categories__card so-card so-hover-lift so-reveal" data-delay="{{ forloop.index | times: 100 }}" {{ block.shopify_attributes }}>
+            <div class="so-categories__card-visual" style="background: {{ block.settings.bg_gradient | default: 'linear-gradient(135deg, #f3e8ff, #fce7f3)' }};">
+              {%- if block.settings.badge != blank -%}
+                <span class="so-categories__card-badge">{{ block.settings.badge }}</span>
+              {%- endif -%}
+              <div class="so-categories__card-icon-wrap">
+                {%- if block.settings.image != blank -%}
+                  <img
+                    src="{{ block.settings.image | image_url: width: 512 }}"
+                    alt="{{ block.settings.title }}"
+                    loading="lazy"
+                    class="so-categories__card-icon-img"
+                  />
+                {%- else -%}
+                  <span class="so-categories__card-icon-placeholder">💍</span>
+                {%- endif -%}
+              </div>
+            </div>
+            <div class="so-categories__card-body">
+              <h3>{{ block.settings.title }}</h3>
+              <p>{{ block.settings.description }}</p>
+              <a href="{{ block.settings.link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--primary">
+                Shop Now →
+              </a>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .so-categories {
+    padding: 4rem 0 5rem;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .so-categories__watermark {
+    position: absolute;
+    top: 5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 900;
+    color: rgba(141,4,4,0.04);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .so-categories__heading {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 5;
+  }
+  .so-categories__heading .so-badge { margin-bottom: 1.5rem; }
+  .so-categories__heading h2 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 800;
+    color: var(--so-foreground);
+    margin: 0 0 1rem;
+  }
+  .so-categories__heading p {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: var(--so-muted);
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+
+  .so-categories__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 70rem;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+  }
+  @media (min-width: 768px) {
+    .so-categories__grid { grid-template-columns: repeat(2, 1fr); }
+    .so-categories__grid > :nth-child(3) {
+      grid-column: 1 / -1;
+      max-width: 28rem;
+      margin: 0 auto;
+    }
+  }
+
+  .so-categories__card {
+    border: 2px solid rgba(141,4,4,0.1);
+    border-radius: var(--so-radius);
+    cursor: pointer;
+  }
+  .so-categories__card-visual {
+    height: 16rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (min-width: 768px) {
+    .so-categories__card-visual { height: 18rem; }
+  }
+  .so-categories__card-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #fff;
+    color: var(--so-primary);
+    padding: 0.375rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    z-index: 5;
+  }
+  .so-categories__card-icon-wrap {
+    width: 14rem;
+    height: 14rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s;
+  }
+  @media (min-width: 768px) {
+    .so-categories__card-icon-wrap { width: 16rem; height: 16rem; }
+  }
+  .so-categories__card:hover .so-categories__card-icon-wrap {
+    transform: scale(1.1) rotate(6deg);
+  }
+  .so-categories__card-icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+  }
+  .so-categories__card-icon-placeholder { font-size: 4rem; }
+
+  .so-categories__card-body {
+    padding: 1.25rem 1.5rem 1.5rem;
+    text-align: center;
+  }
+  .so-categories__card-body h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin: 0 0 0.5rem;
+    color: var(--so-foreground);
+  }
+  @media (min-width: 768px) {
+    .so-categories__card-body h3 { font-size: 1.5rem; }
+  }
+  .so-categories__card-body p {
+    color: var(--so-muted);
+    font-size: 1rem;
+    margin: 0 0 1rem;
+    line-height: 1.6;
+  }
+  @media (min-width: 768px) {
+    .so-categories__card-body p { font-size: 1.125rem; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product Categories",
+  "tag": "section",
+  "class": "so-categories-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "CHOOSE YOUR TYPE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find Your Perfect Ring"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Whether you want vibration, simplicity, or something rechargeable, we've got your O"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Vibrating Cock Rings"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Shared pleasure for couples"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge (optional)"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Category link"
+        },
+        {
+          "type": "text",
+          "id": "bg_gradient",
+          "label": "Background gradient CSS",
+          "default": "linear-gradient(135deg, #f3e8ff, #fce7f3)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Categories",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Vibrating Cock Rings", "description": "Shared pleasure for couples", "badge": "COUPLES' FAVORITE", "bg_gradient": "linear-gradient(135deg, #f3e8ff, #fce7f3)" } },
+        { "type": "category", "settings": { "title": "Rechargeable Cock Rings", "description": "Premium power, 60+ minutes of play", "bg_gradient": "linear-gradient(135deg, #eff6ff, #ecfeff)" } },
+        { "type": "category", "settings": { "title": "Non-Vibrating Cock Rings", "description": "Simple, stretchy, beginner-friendly", "badge": "BEST SELLERS", "bg_gradient": "linear-gradient(135deg, #fff7ed, #fefce8)" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

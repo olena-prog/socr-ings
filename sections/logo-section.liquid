@@ -1,0 +1,99 @@
+{% comment %}
+  Section: Logo Section
+  Full-width brand logo bar
+{% endcomment %}
+
+<section class="so-logo-bar">
+  <div class="so-logo-bar__inner">
+    <a href="{{ section.settings.logo_link | default: 'https://screamingo.com' }}" target="_blank" rel="noopener noreferrer" class="so-logo-bar__link">
+      {%- if section.settings.logo != blank -%}
+        <img
+          src="{{ section.settings.logo | image_url: width: 900 }}"
+          alt="{{ section.settings.logo_alt | default: 'Screaming O Logo' }}"
+          class="so-logo-bar__img"
+          width="450"
+          height="64"
+          loading="eager"
+        />
+      {%- else -%}
+        <span class="so-logo-bar__text">SCREAMING O</span>
+      {%- endif -%}
+    </a>
+  </div>
+</section>
+
+<style>
+  .so-logo-bar {
+    background: {{ section.settings.bg_color | default: '#8d0404' }};
+    padding: 0.5rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  @media (min-width: 768px) {
+    .so-logo-bar { padding: 0.75rem 0; }
+  }
+  .so-logo-bar__inner {
+    display: flex;
+    justify-content: center;
+  }
+  .so-logo-bar__link {
+    display: block;
+  }
+  .so-logo-bar__img {
+    height: 3rem;
+    width: auto;
+    max-width: 320px;
+    object-fit: contain;
+  }
+  @media (min-width: 768px) {
+    .so-logo-bar__img { height: 3.5rem; max-width: 380px; }
+  }
+  @media (min-width: 1024px) {
+    .so-logo-bar__img { height: 4rem; max-width: 450px; }
+  }
+  .so-logo-bar__text {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Logo Section",
+  "tag": "section",
+  "class": "so-logo-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "text",
+      "id": "logo_alt",
+      "label": "Logo alt text",
+      "default": "Screaming O Logo"
+    },
+    {
+      "type": "url",
+      "id": "logo_link",
+      "label": "Logo link",
+      "default": "https://screamingo.com"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#8d0404"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Logo Section"
+    }
+  ]
+}
+{% endschema %}

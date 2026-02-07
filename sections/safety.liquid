@@ -1,0 +1,267 @@
+{% comment %}
+  Section: Safety
+  "Body-Safe, Trusted, and Easy to Use" — 4 feature grid + free shipping bar
+{% endcomment %}
+
+<section class="so-safety">
+  <div class="so-safety__blob so-safety__blob--tr so-blob"></div>
+  <div class="so-safety__blob so-safety__blob--bl so-blob" style="animation-delay: 3s;"></div>
+
+  <div class="so-container so-safety__wrap">
+    <!-- Heading -->
+    <div class="so-safety__heading so-reveal">
+      <span class="so-badge" style="background: linear-gradient(135deg, var(--so-accent-green), #059669); color: #fff;">
+        ✓ {{ section.settings.badge_text | default: 'Quality Promise' }}
+      </span>
+      <h2>{{ section.settings.heading | default: 'Body-Safe, Trusted, and Easy to Use' }}</h2>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="so-safety__grid so-reveal" data-delay="200">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'feature' -%}
+          <div class="so-safety__feature so-hover-lift" {{ block.shopify_attributes }}>
+            <div class="so-safety__feature-icon" style="background: {{ block.settings.icon_gradient | default: 'linear-gradient(135deg, #4ade80, #10b981)' }};">
+              {%- case block.settings.icon -%}
+                {%- when 'shield' -%}
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                {%- when 'sparkles' -%}
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5z"/></svg>
+                {%- when 'droplet' -%}
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                {%- when 'check-circle' -%}
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              {%- endcase -%}
+            </div>
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.description }}</p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Free Shipping Bar -->
+    {%- if section.settings.show_shipping_bar -%}
+      <div class="so-safety__shipping so-reveal" data-delay="300">
+        <a href="{{ section.settings.shipping_link }}" target="_blank" rel="noopener noreferrer" class="so-safety__shipping-inner">
+          <p>{{ section.settings.shipping_text | default: 'Free shipping on all orders over $40' }}</p>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .so-safety {
+    padding: 2rem 1rem 4rem;
+    background: linear-gradient(180deg, #fff, #f9fafb);
+    position: relative;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) { .so-safety { padding: 3rem 1.5rem 5rem; } }
+  @media (min-width: 1024px) { .so-safety { padding: 4rem 1rem 5rem; } }
+  .so-safety__blob {
+    position: absolute;
+    pointer-events: none;
+  }
+  .so-safety__blob--tr { top: 8rem; right: -8rem; width: 24rem; height: 24rem; background: rgba(34,197,94,0.1); }
+  .so-safety__blob--bl { bottom: 5rem; left: -5rem; width: 20rem; height: 20rem; background: rgba(141,4,4,0.1); }
+
+  .so-safety__wrap { position: relative; z-index: 10; }
+
+  .so-safety__heading {
+    text-align: center;
+    max-width: 56rem;
+    margin: 0 auto 3rem;
+  }
+  .so-safety__heading .so-badge { margin-bottom: 1.5rem; }
+  .so-safety__heading h2 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 800;
+    color: var(--so-foreground);
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .so-safety__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    max-width: 70rem;
+    margin: 0 auto;
+  }
+  @media (min-width: 768px) {
+    .so-safety__grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  }
+  .so-safety__feature {
+    text-align: center;
+    padding: 1.5rem 2rem;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 2px solid transparent;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  }
+  @media (min-width: 768px) {
+    .so-safety__feature { padding: 2rem 2.5rem; border-radius: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .so-safety__feature { padding: 2.5rem 3rem; border-radius: 2rem; }
+  }
+  .so-safety__feature:hover {
+    border-color: rgba(141,4,4,0.2);
+  }
+  .so-safety__feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    color: #fff;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+  }
+  @media (min-width: 768px) {
+    .so-safety__feature-icon { width: 4rem; height: 4rem; margin-bottom: 1.5rem; }
+  }
+  .so-safety__feature:hover .so-safety__feature-icon {
+    transform: scale(1.1) rotate(6deg);
+  }
+  .so-safety__feature h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--so-foreground);
+    margin: 0 0 0.5rem;
+  }
+  @media (min-width: 768px) { .so-safety__feature h3 { font-size: 1.25rem; } }
+  @media (min-width: 1024px) { .so-safety__feature h3 { font-size: 1.5rem; } }
+  .so-safety__feature p {
+    font-size: 0.875rem;
+    color: var(--so-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+  @media (min-width: 768px) { .so-safety__feature p { font-size: 1rem; } }
+
+  .so-safety__shipping {
+    margin-top: 3rem;
+    text-align: center;
+  }
+  @media (min-width: 768px) { .so-safety__shipping { margin-top: 4rem; } }
+  .so-safety__shipping-inner {
+    display: inline-block;
+    background: #ef4444;
+    padding: 1rem 1.5rem;
+    border-radius: 9999px;
+    border: 2px solid #dc2626;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    cursor: pointer;
+    text-decoration: none;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  @media (min-width: 768px) {
+    .so-safety__shipping-inner { padding: 1.25rem 2.5rem; }
+  }
+  .so-safety__shipping-inner:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    transform: scale(1.05);
+  }
+  .so-safety__shipping-inner p {
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin: 0;
+  }
+  @media (min-width: 768px) { .so-safety__shipping-inner p { font-size: 1rem; } }
+  @media (min-width: 1024px) { .so-safety__shipping-inner p { font-size: 1.125rem; } }
+</style>
+
+{% schema %}
+{
+  "name": "Safety",
+  "tag": "section",
+  "class": "so-safety-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "Quality Promise"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Body-Safe, Trusted, and Easy to Use"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping_bar",
+      "label": "Show free shipping bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shipping_text",
+      "label": "Shipping bar text",
+      "default": "Free shipping on all orders over $40"
+    },
+    {
+      "type": "url",
+      "id": "shipping_link",
+      "label": "Shipping bar link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "shield", "label": "Shield" },
+            { "value": "sparkles", "label": "Sparkles" },
+            { "value": "droplet", "label": "Droplet" },
+            { "value": "check-circle", "label": "Check Circle" }
+          ],
+          "default": "shield"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Body-Safe Materials"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Medical-grade silicone, SEBS and ABS materials"
+        },
+        {
+          "type": "text",
+          "id": "icon_gradient",
+          "label": "Icon gradient CSS",
+          "default": "linear-gradient(135deg, #4ade80, #10b981)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Safety",
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "shield", "title": "Body-Safe Materials", "description": "Medical-grade silicone, SEBS and ABS materials", "icon_gradient": "linear-gradient(135deg, #4ade80, #10b981)" } },
+        { "type": "feature", "settings": { "icon": "sparkles", "title": "Multiple Sizes & Fits", "description": "Designed and tested for safe, enjoyable pleasure", "icon_gradient": "linear-gradient(135deg, #a78bfa, #ec4899)" } },
+        { "type": "feature", "settings": { "icon": "droplet", "title": "Easy to Clean", "description": "Waterproof & simple to maintain", "icon_gradient": "linear-gradient(135deg, #60a5fa, #06b6d4)" } },
+        { "type": "feature", "settings": { "icon": "check-circle", "title": "Lab-Tested Quality", "description": "Rigorously tested for your safety", "icon_gradient": "linear-gradient(135deg, #fb923c, #facc15)" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

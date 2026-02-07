@@ -1,0 +1,252 @@
+{
+  "sections": {
+    "header-bar": {
+      "type": "header-bar",
+      "settings": {
+        "show_banner": true,
+        "banner_text": "FREE SHIPPING on orders $40 or more",
+        "banner_link": "https://screamingo.com/collections/cock-rings",
+        "banner_bg_color": "#8d0404"
+      }
+    },
+    "logo-section": {
+      "type": "logo-section",
+      "settings": {
+        "logo_alt": "Screaming O Logo",
+        "logo_link": "https://screamingo.com",
+        "bg_color": "#8d0404"
+      }
+    },
+    "hero-banner": {
+      "type": "hero-banner",
+      "settings": {
+        "heading": "BEST-SELLING COCK RING:",
+        "product_name": "Ring O",
+        "rating_text": "4.8/5 Stars • 100K+ Happy Customers",
+        "rating_text_short": "4.8/5 • 100K+ Customers",
+        "cta_primary_text": "Add to Cart - $2.99",
+        "cta_primary_link": "https://screamingo.com/products/ring-o",
+        "cta_secondary_text": "Shop All Rings →",
+        "cta_secondary_link": "https://screamingo.com/collections/cock-rings"
+      },
+      "blocks": {
+        "badge-1": { "type": "feature_badge", "settings": { "text": "Body-safe" } },
+        "badge-2": { "type": "feature_badge", "settings": { "text": "Super-stretchy" } },
+        "badge-3": { "type": "feature_badge", "settings": { "text": "Easy to Use" } },
+        "badge-4": { "type": "feature_badge", "settings": { "text": "Beginner-friendly" } }
+      },
+      "block_order": ["badge-1", "badge-2", "badge-3", "badge-4"]
+    },
+    "best-sellers": {
+      "type": "best-sellers",
+      "settings": {
+        "heading": "Fan Favorites",
+        "subheading": "Join thousands who've already found their perfect ring",
+        "view_all_link": "https://screamingo.com/collections/cock-rings",
+        "view_all_text": "View All Best Sellers"
+      },
+      "blocks": {
+        "prod-1": { "type": "product_card", "settings": { "name": "Screaming O®", "price": "$7.99", "badge": "BESTSELLER", "link": "https://screamingo.com/products/screaming-o%C2%AE" } },
+        "prod-2": { "type": "product_card", "settings": { "name": "Ring O x3", "price": "$9.99", "badge": "TOP RATED", "link": "https://screamingo.com/products/ring-o-x3" } },
+        "prod-3": { "type": "product_card", "settings": { "name": "SwingO Curve", "price": "$10.99", "link": "https://screamingo.com/products/swingo-curve" } },
+        "prod-4": { "type": "product_card", "settings": { "name": "Big O Ritz", "price": "$35.95", "badge": "NEW", "link": "https://screamingo.com/products/screaming-o%C2%AE-charged%C2%AE-big-o-ritz" } },
+        "prod-5": { "type": "product_card", "settings": { "name": "Ring O Ranglers", "price": "$3.99", "link": "https://screamingo.com/products/ring-o-ranglers-cannonball" } }
+      },
+      "block_order": ["prod-1", "prod-2", "prod-3", "prod-4", "prod-5"]
+    },
+    "product-categories": {
+      "type": "product-categories",
+      "settings": {
+        "badge_text": "CHOOSE YOUR TYPE",
+        "heading": "Find Your Perfect Ring",
+        "subheading": "Whether you want vibration, simplicity, or something rechargeable, we've got your O"
+      },
+      "blocks": {
+        "cat-1": { "type": "category", "settings": { "title": "Vibrating Cock Rings", "description": "Shared pleasure for couples", "badge": "COUPLES' FAVORITE", "link": "https://screamingo.com/collections/vibrating-cock-rings", "bg_gradient": "linear-gradient(135deg, #f3e8ff, #fce7f3)" } },
+        "cat-2": { "type": "category", "settings": { "title": "Rechargeable Cock Rings", "description": "Premium power, 60+ minutes of play", "link": "https://screamingo.com/collections/rechargeable-cock-rings", "bg_gradient": "linear-gradient(135deg, #eff6ff, #ecfeff)" } },
+        "cat-3": { "type": "category", "settings": { "title": "Non-Vibrating Cock Rings", "description": "Simple, stretchy, beginner-friendly", "badge": "BEST SELLERS", "link": "https://screamingo.com/collections/stretchy-rings", "bg_gradient": "linear-gradient(135deg, #fff7ed, #fefce8)" } }
+      },
+      "block_order": ["cat-1", "cat-2", "cat-3"]
+    },
+    "education": {
+      "type": "education",
+      "settings": {
+        "badge_text": "Learn More",
+        "heading": "What's a Cock Ring & Why Use One?",
+        "subheading": "Cock rings help maintain firmness and intensify sensation, designed for confidence, connection, and fun",
+        "show_tip_box": true,
+        "tip_title": "First Timer?",
+        "tip_text": "First time? Start with Ring O x3 – three sizes in one pack, so no need to stress about fit. You'll find the perfect one!",
+        "tip_cta_text": "Shop Non-Vibrating Rings →",
+        "tip_cta_link": "https://screamingo.com/collections/stretchy-rings",
+        "blog_link": "https://screamingo.com/pages/how-to-use-a-cock-ring"
+      },
+      "blocks": {
+        "ben-1": { "type": "benefit", "settings": { "icon": "clock", "title": "Longer Performance", "description": "Helps maintain firmness for longer sessions" } },
+        "ben-2": { "type": "benefit", "settings": { "icon": "heart", "title": "Stronger Feel", "description": "Intensifies sensation and enhances pleasure" } },
+        "ben-3": { "type": "benefit", "settings": { "icon": "sparkles", "title": "Shared Pleasure", "description": "Vibrating rings stimulate both partners" } }
+      },
+      "block_order": ["ben-1", "ben-2", "ben-3"]
+    },
+    "beginner-guide": {
+      "type": "beginner-guide",
+      "settings": {
+        "heading": "New to Cock Rings? Start Here",
+        "subheading": "Three beginner-friendly options to get started",
+        "bottom_cta_text": "SHOP ALL BEGINNER RINGS",
+        "bottom_cta_link": "https://screamingo.com/collections/stretchy-rings"
+      },
+      "blocks": {
+        "tip-1": { "type": "tip", "settings": { "text": "Start with a variety pack (try 3 sizes)" } },
+        "tip-2": { "type": "tip", "settings": { "text": "Use water-based lube for comfort" } },
+        "tip-3": { "type": "tip", "settings": { "text": "All our rings are super-stretchy" } },
+        "tip-4": { "type": "tip", "settings": { "text": "Start non-vibrating, add vibration later" } },
+        "product-1": { "type": "product", "settings": { "badge": "🎯 START HERE", "name": "Ring O x3", "tagline": "TRY 3 SIZES IN ONE PACK", "features": "Body-safe SEBS material|Super-stretchy & comfortable|Try 3 sizes risk-free|Easy to clean and reuse", "price": "$9.99", "cta_text": "START HERE", "link": "https://screamingo.com/products/ring-o-x3", "review": "Perfect for finding the right fit! The variety made it easy.", "reviewer": "Mya R., Verified Purchase" } },
+        "product-2": { "type": "product", "settings": { "badge": "✨ PREMIUM OPTION", "name": "Ring O Ritz", "tagline": "PREMIUM SILICONE UPGRADE", "features": "Premium liquid silicone|Ultra-stretchy, fits all|Silky-smooth texture|Higher quality, lasts longer", "price": "$9.99", "cta_text": "UPGRADE NOW", "link": "https://screamingo.com/products/ring-o-ritz", "review": "So soft and comfortable! Didn't feel intimidating.", "reviewer": "Jordan M., Verified Purchase" } },
+        "product-3": { "type": "product", "settings": { "badge": "⚡ READY TO LEVEL UP?", "name": "Charged™ Ohare®", "tagline": "ADD VIBRATION FOR MORE PLEASURE", "features": "10 vibration functions|Rechargeable (60+ min play)|Double-ring secure fit|Lab-tested True Silicone™", "price": "$62.99", "cta_text": "LEVEL UP", "link": "https://screamingo.com/products/charged%E2%84%A2-ohare%C2%AE", "review": "The rumbling sensation is totally different. Love it!", "reviewer": "Alex K., Verified Purchase" } }
+      },
+      "block_order": ["tip-1", "tip-2", "tip-3", "tip-4", "product-1", "product-2", "product-3"]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "heading": "Real Reviews From Real Customers",
+        "subheading": "Join thousands of satisfied customers experiencing better intimacy",
+        "rating": "4.8/5",
+        "review_count": "12,450+",
+        "customer_count": "100,000+",
+        "cta_text": "Try Cock Rings Today →",
+        "cta_link": "https://screamingo.com/collections/cock-rings"
+      },
+      "blocks": {
+        "review-1": { "type": "testimonial", "settings": { "name": "Jordan M.", "icon": "💑", "text": "Perfect for couples! The vibration adds something special for both of us. Comfortable, easy to use, and the battery lasts surprisingly long. This is our go-to ring now.", "product": "Screaming O® Original" } },
+        "review-2": { "type": "testimonial", "settings": { "name": "Chris T.", "icon": "🎯", "text": "I was nervous to try my first cock ring, but the Ring O x3 made it easy. Having 3 sizes to experiment with took all the guesswork out.", "product": "Ring O x3" } },
+        "review-3": { "type": "testimonial", "settings": { "name": "John H.", "icon": "✨", "text": "The Ritz rings are super soft and stretch more easily than regular rings. Great for longer wear with less chafing. I recommend getting several sizes to find your perfect fit.", "product": "Ring O Ritz" } },
+        "review-4": { "type": "testimonial", "settings": { "name": "John Hanberry", "icon": "💪", "text": "Been using plain Ring-O's for years, just tried the Ranglers. Same good snug fit but wider. Love it!", "product": "Ring O Ranglers - Outlaw" } },
+        "review-5": { "type": "testimonial", "settings": { "name": "Ring Bearer", "icon": "👫", "text": "Very comfortable and easy to wear. I use this at the base against my body. My wife and I have found creative ways to make it part of our intimate time together.", "product": "Ring O Pro XL" } },
+        "review-6": { "type": "testimonial", "settings": { "name": "Mike T.", "icon": "🔥", "text": "I was looking for a larger size and these fit perfectly. Super stretchy and comfortable—no pinching or discomfort. Exactly what I needed.", "product": "Ring O Biggies" } }
+      },
+      "block_order": ["review-1", "review-2", "review-3", "review-4", "review-5", "review-6"]
+    },
+    "safety": {
+      "type": "safety",
+      "settings": {
+        "badge_text": "Quality Promise",
+        "heading": "Body-Safe, Trusted, and Easy to Use",
+        "show_shipping_bar": true,
+        "shipping_text": "Free shipping on all orders over $40",
+        "shipping_link": "https://screamingo.com/collections/cock-rings"
+      },
+      "blocks": {
+        "feat-1": { "type": "feature", "settings": { "icon": "shield", "title": "Body-Safe Materials", "description": "Medical-grade silicone, SEBS and ABS materials", "icon_gradient": "linear-gradient(135deg, #4ade80, #10b981)" } },
+        "feat-2": { "type": "feature", "settings": { "icon": "sparkles", "title": "Multiple Sizes & Fits", "description": "Designed and tested for safe, enjoyable pleasure", "icon_gradient": "linear-gradient(135deg, #a78bfa, #ec4899)" } },
+        "feat-3": { "type": "feature", "settings": { "icon": "droplet", "title": "Easy to Clean", "description": "Waterproof & simple to maintain", "icon_gradient": "linear-gradient(135deg, #60a5fa, #06b6d4)" } },
+        "feat-4": { "type": "feature", "settings": { "icon": "check-circle", "title": "Lab-Tested Quality", "description": "Rigorously tested for your safety", "icon_gradient": "linear-gradient(135deg, #fb923c, #facc15)" } }
+      },
+      "block_order": ["feat-1", "feat-2", "feat-3", "feat-4"]
+    },
+    "privacy-shipping": {
+      "type": "privacy-shipping",
+      "settings": {
+        "heading": "Private Shipping & Billing"
+      },
+      "blocks": {
+        "card-1": { "type": "card", "settings": { "icon": "package", "title": "Discreet Packaging", "description": "Your order arrives in plain, unbranded packaging with no product details on the outside - just the way it should be.", "accent_color": "#8d0404", "accent_color_end": "#a51b1b" } },
+        "card-2": { "type": "card", "settings": { "icon": "lock", "title": "Private Billing", "description": "Your charge will appear under a neutral name on your statement, so your purchase stays completely confidential.", "accent_color": "#22c55e", "accent_color_end": "#059669" } }
+      },
+      "block_order": ["card-1", "card-2"]
+    },
+    "how-to-use": {
+      "type": "how-to-use",
+      "settings": {
+        "heading": "How to Use Cock Rings",
+        "show_tips": true,
+        "tips_title": "Pro Tips:"
+      },
+      "blocks": {
+        "step-1": { "type": "step", "settings": { "number": "1", "title": "CHOOSE YOUR RING", "description": "Pick vibrating for extra intensity, rechargeable for extended power, or classic for simple enhancement" } },
+        "step-2": { "type": "step", "settings": { "number": "2", "title": "PUT IT ON", "description": "Stretch the ring, place at the base, and adjust as needed. Double-ring options and mix-and-match styles offer multiple ways to wear for a personalized fit." } },
+        "step-3": { "type": "step", "settings": { "number": "3", "title": "ENJOY", "description": "Experience enhanced firmness, longer performance, and intense sensations" } },
+        "tip-1": { "type": "tip", "settings": { "text": "Use water-based lube for easier application" } },
+        "tip-2": { "type": "tip", "settings": { "text": "Start with larger sizes if you're new" } },
+        "tip-3": { "type": "tip", "settings": { "text": "Wear for recommended time only" } },
+        "tip-4": { "type": "tip", "settings": { "text": "Remove if any discomfort occurs" } }
+      },
+      "block_order": ["step-1", "step-2", "step-3", "tip-1", "tip-2", "tip-3", "tip-4"]
+    },
+    "final-cta": {
+      "type": "final-cta",
+      "settings": {
+        "heading": "Ready to Last Longer & Feel Stronger?",
+        "subheading": "<p>Join 100,000+ satisfied customers. <strong>Free shipping</strong> on all orders over $40!</p>",
+        "featured_label": "Or start with our #1 Bestseller:",
+        "featured_product_name": "Ring O",
+        "featured_product_price": "$2.99",
+        "featured_product_link": "https://screamingo.com/products/ring-o",
+        "featured_cta_text": "Add to Cart →",
+        "blog_link": "https://screamingo.com/pages/how-to-use-a-cock-ring",
+        "blog_text": "Read Our Blog →"
+      },
+      "blocks": {
+        "btn-1": { "type": "cta_button", "settings": { "text": "Shop Vibrating Rings →", "link": "https://screamingo.com/collections/vibrating-cock-rings" } },
+        "btn-2": { "type": "cta_button", "settings": { "text": "Shop Rechargeable Rings →", "link": "https://screamingo.com/collections/rechargeable-cock-rings" } },
+        "btn-3": { "type": "cta_button", "settings": { "text": "Shop Non-Vibrating Rings →", "link": "https://screamingo.com/collections/stretchy-rings" } }
+      },
+      "block_order": ["btn-1", "btn-2", "btn-3"]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "badge_text": "Got Questions?",
+        "heading": "We've Got Answers",
+        "subheading": "Everything you need to know about cock rings",
+        "contact_label": "Still have questions?",
+        "contact_text": "Contact Support",
+        "contact_link": "https://screamingo.com/pages/contact"
+      },
+      "blocks": {
+        "faq-1": { "type": "faq_item", "settings": { "question": "What is a cock ring and what does it do?", "answer": "A cock ring is a soft, stretchy band worn at the base of the penis. It helps maintain firmness, enhances natural shape, and can add new sensations during intimate moments. Some styles also include a small vibrator for shared stimulation." } },
+        "faq-2": { "type": "faq_item", "settings": { "question": "Are cock rings safe to use?", "answer": "Yes – when used correctly. Cock rings from Screaming O are made from body-safe, lab-tested materials like SEBS and silicone. Always remove the ring if you feel discomfort, numbness, or pain." } },
+        "faq-3": { "type": "faq_item", "settings": { "question": "How do I choose the right size?", "answer": "Start with a stretchy ring if you're new. Multi-size packs like the Ring O Pro X3 make it easy to try different fits and find the one that feels snug but comfortable." } },
+        "faq-4": { "type": "faq_item", "settings": { "question": "How tight should a cock ring feel?", "answer": "It should feel secure but never painful. A slight squeeze is normal, but if you feel pressure, numbness, or pinching, remove it and try a larger or stretchier ring." } },
+        "faq-5": { "type": "faq_item", "settings": { "question": "How do I put on a cock ring correctly?", "answer": "Put it on when you're semi-firm or fully firm. Stretch the ring gently, slide it to the base, and adjust it until it feels comfortable. If it has a vibrator, position it so it touches your preferred sensitive areas." } },
+        "faq-6": { "type": "faq_item", "settings": { "question": "Should I wear it around just the shaft or the shaft and testicles?", "answer": "Both options are correct – it depends on your preference. Wearing it around the shaft only is simplest. Wearing it around both the shaft and testicles offers a different feel and requires a larger or double-ring design." } },
+        "faq-7": { "type": "faq_item", "settings": { "question": "When should I put it on – before or during intimacy?", "answer": "It's best to put it on before intimacy, once you're semi-firm. This helps the ring stay in place and feel comfortable throughout." } },
+        "faq-8": { "type": "faq_item", "settings": { "question": "What's the difference between vibrating and non-vibrating rings?", "answer": "Vibrating rings include a small motor or stimulator for hands-free added sensation. Non-vibrating rings provide a simple, snug feel without extra features. Both are great – it just depends on what you prefer." } },
+        "faq-9": { "type": "faq_item", "settings": { "question": "Which type is best for beginners?", "answer": "Beginners usually prefer soft, super-stretchy SEBS rings. They're easy to put on, comfortable, and budget-friendly – perfect for learning what feels best." } },
+        "faq-10": { "type": "faq_item", "settings": { "question": "How do I clean and care for a cock ring?", "answer": "Wash with warm water and mild soap, let it dry fully, and store it in a clean place. For silicone rings, you can also use a toy cleaner. Avoid silicone lube with silicone rings." } }
+      },
+      "block_order": ["faq-1", "faq-2", "faq-3", "faq-4", "faq-5", "faq-6", "faq-7", "faq-8", "faq-9", "faq-10"]
+    },
+    "footer-custom": {
+      "type": "footer-custom",
+      "settings": {
+        "logo_alt": "Screaming O",
+        "tagline": "Making pleasure feel friendly, exciting, and approachable.",
+        "copyright_name": "Screaming O"
+      },
+      "blocks": {
+        "col-1": { "type": "link_column", "settings": { "heading": "Shop", "links": "Vibrating Rings|Rechargeable Rings|Non-Vibrating Rings|All Products", "urls": "https://screamingo.com/collections/vibrating-cock-rings|https://screamingo.com/collections/rechargeable-cock-rings|https://screamingo.com/collections/stretchy-rings|https://screamingo.com/collections/cock-rings" } },
+        "col-2": { "type": "link_column", "settings": { "heading": "Support", "links": "Contact Us|Shipping Info|Returns|FAQ", "urls": "https://screamingo.com/pages/contact|https://screamingo.com/policies/shipping-policy|https://screamingo.com/policies/refund-policy|#faq" } },
+        "col-3": { "type": "link_column", "settings": { "heading": "Company", "links": "About Us|Privacy Policy|Terms of Service", "urls": "https://screamingo.com/pages/about|https://screamingo.com/policies/privacy-policy|https://screamingo.com/policies/terms-of-service" } }
+      },
+      "block_order": ["col-1", "col-2", "col-3"]
+    }
+  },
+  "order": [
+    "header-bar",
+    "logo-section",
+    "hero-banner",
+    "best-sellers",
+    "product-categories",
+    "education",
+    "beginner-guide",
+    "testimonials",
+    "safety",
+    "privacy-shipping",
+    "how-to-use",
+    "final-cta",
+    "faq",
+    "footer-custom"
+  ]
+}

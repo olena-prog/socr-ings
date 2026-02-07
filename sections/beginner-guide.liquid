@@ -1,0 +1,450 @@
+{% comment %}
+  Section: Beginner Guide
+  "New to Cock Rings? Start Here" — tips + 3 product recommendation cards
+{% endcomment %}
+
+<section class="so-beginner">
+  <div class="so-beginner__glow so-beginner__glow--tl"></div>
+  <div class="so-beginner__glow so-beginner__glow--br"></div>
+  <div class="so-beginner__glow so-beginner__glow--center"></div>
+
+  <div class="so-container so-beginner__wrap">
+    <!-- Heading -->
+    <div class="so-beginner__heading so-reveal">
+      <h2>{{ section.settings.heading | default: 'New to Cock Rings? Start Here' }}</h2>
+      <p>{{ section.settings.subheading | default: 'Three beginner-friendly options to get started' }}</p>
+    </div>
+
+    <!-- Tips Box -->
+    <div class="so-beginner__tips so-reveal" data-delay="100">
+      <div class="so-beginner__tips-header">
+        <div class="so-beginner__tips-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 1 4 12.7V17H8v-2.3A7 7 0 0 1 12 2z"/></svg>
+        </div>
+        <h3>First-Timer Tips:</h3>
+      </div>
+      <div class="so-beginner__tips-grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tip' -%}
+            <div class="so-beginner__tip-item" {{ block.shopify_attributes }}>
+              <svg class="so-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>{{ block.settings.text }}</span>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <!-- Product Cards -->
+    <div class="so-beginner__products so-reveal" data-delay="200">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'product' -%}
+          <div class="so-beginner__product so-card so-hover-lift" {{ block.shopify_attributes }}>
+            {%- if block.settings.badge != blank -%}
+              <span class="so-beginner__product-badge">{{ block.settings.badge }}</span>
+            {%- endif -%}
+
+            <div class="so-beginner__product-img">
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | image_url: width: 600 }}"
+                  alt="{{ block.settings.name }}"
+                  loading="lazy"
+                />
+              {%- else -%}
+                <div class="so-beginner__product-placeholder">📷<br><small>Product Image</small></div>
+              {%- endif -%}
+            </div>
+
+            <div class="so-beginner__product-info">
+              <h3>{{ block.settings.name }}</h3>
+              {%- if block.settings.tagline != blank -%}
+                <p class="so-beginner__product-tagline">{{ block.settings.tagline }}</p>
+              {%- endif -%}
+            </div>
+
+            <ul class="so-beginner__product-features">
+              {%- assign features = block.settings.features | split: '|' -%}
+              {%- for feature in features -%}
+                <li>
+                  <svg class="so-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="color: var(--so-bright-red);"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>{{ feature | strip }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+
+            <div class="so-beginner__product-cta">
+              <p class="so-beginner__product-price">{{ block.settings.price }}</p>
+              <a href="{{ block.settings.link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-beginner__product-btn">
+                {{ block.settings.cta_text | default: 'SHOP NOW' }} →
+              </a>
+            </div>
+
+            {%- if block.settings.review != blank -%}
+              <div class="so-beginner__product-review">
+                <div class="so-stars">
+                  {% for i in (1..5) %}
+                    <svg viewBox="0 0 24 24" style="fill: var(--so-bright-red); color: var(--so-bright-red);"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  {% endfor %}
+                </div>
+                <p class="so-beginner__product-review-text">"{{ block.settings.review }}"</p>
+                <p class="so-beginner__product-reviewer">— {{ block.settings.reviewer }}</p>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Bottom CTA -->
+    {%- if section.settings.bottom_cta_text != blank -%}
+      <div class="so-beginner__bottom-cta so-reveal" data-delay="300">
+        <a href="{{ section.settings.bottom_cta_link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--lg" style="background: #fff; color: var(--so-bright-red); border: 4px solid rgba(255,255,255,0.5); border-radius: 9999px; font-weight: 700; box-shadow: 0 8px 25px rgba(0,0,0,0.15);">
+          {{ section.settings.bottom_cta_text }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .so-beginner {
+    padding: 4rem 0 6rem;
+    background: linear-gradient(135deg, var(--so-bright-red), var(--so-bright-red-glow), var(--so-bright-red-light));
+    position: relative;
+    overflow: hidden;
+  }
+  .so-beginner__glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    opacity: 0.2;
+  }
+  .so-beginner__glow--tl { top: 2.5rem; left: 2.5rem; width: 16rem; height: 16rem; background: #fff; }
+  .so-beginner__glow--br { bottom: 5rem; right: 5rem; width: 24rem; height: 24rem; background: #fff; }
+  .so-beginner__glow--center { top: 50%; left: 50%; transform: translate(-50%,-50%); width: 38rem; height: 38rem; background: rgba(255,255,255,0.3); }
+
+  .so-beginner__wrap { position: relative; z-index: 10; }
+
+  .so-beginner__heading {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .so-beginner__heading h2 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    margin: 0 0 0.75rem;
+  }
+  .so-beginner__heading p {
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    color: rgba(255,255,255,0.95);
+    font-weight: 500;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+
+  /* Tips */
+  .so-beginner__tips {
+    max-width: 56rem;
+    margin: 0 auto 2rem;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 0.75rem;
+    padding: 1.5rem 2rem;
+    border: 2px solid rgba(255,255,255,0.4);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  }
+  .so-beginner__tips-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .so-beginner__tips-icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .so-beginner__tips-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    margin: 0;
+  }
+  .so-beginner__tips-grid {
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .so-beginner__tips-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .so-beginner__tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: rgba(255,255,255,0.95);
+    font-size: 0.875rem;
+  }
+  .so-beginner__tip-item .so-check-icon {
+    color: #fff;
+    margin-top: 0.125rem;
+  }
+
+  /* Products */
+  .so-beginner__products {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  @media (min-width: 768px) {
+    .so-beginner__products { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  }
+  .so-beginner__product {
+    position: relative;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    border: none;
+  }
+  .so-beginner__product-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #fff;
+    color: var(--so-bright-red);
+    font-weight: 700;
+    font-size: 0.6875rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    border: 2px solid var(--so-bright-red);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    z-index: 5;
+  }
+  .so-beginner__product-img {
+    width: 100%;
+    height: 12rem;
+    background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .so-beginner__product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .so-beginner__product-placeholder {
+    color: #9ca3af;
+    text-align: center;
+    font-size: 2rem;
+  }
+  .so-beginner__product-info { margin-bottom: 1rem; }
+  .so-beginner__product-info h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--so-foreground);
+    margin: 0 0 0.5rem;
+  }
+  .so-beginner__product-tagline {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--so-bright-red);
+    margin: 0;
+  }
+  .so-beginner__product-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    flex-grow: 1;
+  }
+  .so-beginner__product-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    color: rgba(26,26,46,0.8);
+  }
+  .so-beginner__product-features li .so-check-icon {
+    margin-top: 0.125rem;
+  }
+  .so-beginner__product-price {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--so-foreground);
+    margin: 0 0 1rem;
+  }
+  .so-beginner__product-btn {
+    width: 100%;
+    text-align: center;
+    background: linear-gradient(135deg, var(--so-bright-red), var(--so-bright-red-light));
+    color: #fff;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  .so-beginner__product-btn:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  }
+  .so-beginner__product-review {
+    padding-top: 1rem;
+    border-top: 1px solid var(--so-border);
+    margin-top: 1rem;
+  }
+  .so-beginner__product-review .so-stars { margin-bottom: 0.5rem; }
+  .so-beginner__product-review .so-stars svg {
+    fill: var(--so-bright-red);
+    color: var(--so-bright-red);
+  }
+  .so-beginner__product-review-text {
+    font-size: 0.875rem;
+    color: var(--so-muted);
+    font-style: italic;
+    margin: 0 0 0.25rem;
+  }
+  .so-beginner__product-reviewer {
+    font-size: 0.75rem;
+    color: var(--so-muted);
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .so-beginner__bottom-cta {
+    text-align: center;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Beginner Guide",
+  "tag": "section",
+  "class": "so-beginner-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "New to Cock Rings? Start Here"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Three beginner-friendly options to get started"
+    },
+    {
+      "type": "text",
+      "id": "bottom_cta_text",
+      "label": "Bottom CTA text",
+      "default": "SHOP ALL BEGINNER RINGS"
+    },
+    {
+      "type": "url",
+      "id": "bottom_cta_link",
+      "label": "Bottom CTA link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tip",
+      "name": "Tip",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Tip text",
+          "default": "Start with a variety pack (try 3 sizes)"
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge text"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Product name",
+          "default": "Ring O x3"
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "Tagline",
+          "default": "TRY 3 SIZES IN ONE PACK"
+        },
+        {
+          "type": "text",
+          "id": "features",
+          "label": "Features (pipe-separated)",
+          "default": "Body-safe SEBS material|Super-stretchy & comfortable|Try 3 sizes risk-free|Easy to clean and reuse"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "$9.99"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "CTA text",
+          "default": "START HERE"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Product link"
+        },
+        {
+          "type": "text",
+          "id": "review",
+          "label": "Review quote"
+        },
+        {
+          "type": "text",
+          "id": "reviewer",
+          "label": "Reviewer name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Beginner Guide",
+      "blocks": [
+        { "type": "tip", "settings": { "text": "Start with a variety pack (try 3 sizes)" } },
+        { "type": "tip", "settings": { "text": "Use water-based lube for comfort" } },
+        { "type": "tip", "settings": { "text": "All our rings are super-stretchy" } },
+        { "type": "tip", "settings": { "text": "Start non-vibrating, add vibration later" } },
+        { "type": "product", "settings": { "badge": "🎯 START HERE", "name": "Ring O x3", "tagline": "TRY 3 SIZES IN ONE PACK", "features": "Body-safe SEBS material|Super-stretchy & comfortable|Try 3 sizes risk-free|Easy to clean and reuse", "price": "$9.99", "cta_text": "START HERE", "review": "Perfect for finding the right fit! The variety made it easy.", "reviewer": "Mya R., Verified Purchase" } },
+        { "type": "product", "settings": { "badge": "✨ PREMIUM OPTION", "name": "Ring O Ritz", "tagline": "PREMIUM SILICONE UPGRADE", "features": "Premium liquid silicone|Ultra-stretchy, fits all|Silky-smooth texture|Higher quality, lasts longer", "price": "$9.99", "cta_text": "UPGRADE NOW", "review": "So soft and comfortable! Didn't feel intimidating.", "reviewer": "Jordan M., Verified Purchase" } },
+        { "type": "product", "settings": { "badge": "⚡ READY TO LEVEL UP?", "name": "Charged™ Ohare®", "tagline": "ADD VIBRATION FOR MORE PLEASURE", "features": "10 vibration functions|Rechargeable (60+ min play)|Double-ring secure fit|Lab-tested True Silicone™", "price": "$62.99", "cta_text": "LEVEL UP", "review": "The rumbling sensation is totally different. Love it!", "reviewer": "Alex K., Verified Purchase" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

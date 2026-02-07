@@ -1,0 +1,268 @@
+{% comment %}
+  Section: How to Use
+  3-step guide with numbered cards + pro tips box
+{% endcomment %}
+
+<section class="so-howto">
+  <div class="so-container so-howto__wrap">
+    <!-- Heading -->
+    <div class="so-howto__heading so-reveal">
+      <h2>{{ section.settings.heading | default: 'How to Use Cock Rings' }}</h2>
+    </div>
+
+    <!-- Steps -->
+    <div class="so-howto__steps so-reveal" data-delay="100">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'step' -%}
+          <div class="so-howto__step so-hover-lift" {{ block.shopify_attributes }}>
+            <div class="so-howto__step-number">
+              <span>{{ block.settings.number | default: forloop.index }}</span>
+            </div>
+            <div class="so-howto__step-content">
+              <h3>{{ block.settings.title }}</h3>
+              <p>{{ block.settings.description }}</p>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Pro Tips -->
+    {%- if section.settings.show_tips -%}
+      <div class="so-howto__tips so-reveal" data-delay="200">
+        <div class="so-howto__tips-header">
+          <div class="so-howto__tips-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 1 4 12.7V17H8v-2.3A7 7 0 0 1 12 2z"/></svg>
+          </div>
+          <h3>{{ section.settings.tips_title | default: 'Pro Tips:' }}</h3>
+        </div>
+        <ul class="so-howto__tips-list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'tip' -%}
+              <li {{ block.shopify_attributes }}>
+                <span class="so-howto__tips-bullet"></span>
+                <span>{{ block.settings.text }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .so-howto {
+    padding: 4rem 0 6rem;
+    background: rgba(254,242,242,0.6);
+  }
+
+  .so-howto__heading {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .so-howto__heading h2 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    font-weight: 800;
+    color: var(--so-foreground);
+    margin: 0;
+  }
+
+  .so-howto__steps {
+    max-width: 56rem;
+    margin: 0 auto 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .so-howto__step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    background: #fff;
+    border-radius: 0.75rem;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .so-howto__step-number {
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--so-primary), var(--so-primary-glow));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (min-width: 1024px) {
+    .so-howto__step-number { width: 4rem; height: 4rem; }
+  }
+  .so-howto__step-number span {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+  @media (min-width: 1024px) {
+    .so-howto__step-number span { font-size: 1.5rem; }
+  }
+  .so-howto__step-content { flex: 1; }
+  .so-howto__step-content h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--so-foreground);
+    margin: 0 0 0.5rem;
+  }
+  @media (min-width: 1024px) {
+    .so-howto__step-content h3 { font-size: 1.5rem; }
+  }
+  .so-howto__step-content p {
+    font-size: 1rem;
+    color: var(--so-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+  @media (min-width: 1024px) {
+    .so-howto__step-content p { font-size: 1.125rem; }
+  }
+
+  /* Tips */
+  .so-howto__tips {
+    max-width: 56rem;
+    margin: 0 auto;
+    background: rgba(141,4,4,0.1);
+    border-radius: 0.75rem;
+    padding: 1.5rem 2rem;
+    border: 1px solid rgba(141,4,4,0.2);
+  }
+  .so-howto__tips-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .so-howto__tips-icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: rgba(141,4,4,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--so-primary);
+  }
+  .so-howto__tips-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--so-foreground);
+    margin: 0;
+  }
+  @media (min-width: 1024px) {
+    .so-howto__tips-header h3 { font-size: 1.5rem; }
+  }
+  .so-howto__tips-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .so-howto__tips-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 1rem;
+    color: rgba(26,26,46,0.8);
+  }
+  @media (min-width: 1024px) {
+    .so-howto__tips-list li { font-size: 1.125rem; }
+  }
+  .so-howto__tips-bullet {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--so-primary);
+    flex-shrink: 0;
+    margin-top: 0.5rem;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "How to Use",
+  "tag": "section",
+  "class": "so-howto-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How to Use Cock Rings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tips",
+      "label": "Show pro tips",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tips_title",
+      "label": "Tips title",
+      "default": "Pro Tips:"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Step number",
+          "default": "1"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "CHOOSE YOUR RING"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Pick vibrating for extra intensity, rechargeable for extended power, or classic for simple enhancement"
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "name": "Pro Tip",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Tip text",
+          "default": "Use water-based lube for easier application"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How to Use",
+      "blocks": [
+        { "type": "step", "settings": { "number": "1", "title": "CHOOSE YOUR RING", "description": "Pick vibrating for extra intensity, rechargeable for extended power, or classic for simple enhancement" } },
+        { "type": "step", "settings": { "number": "2", "title": "PUT IT ON", "description": "Stretch the ring, place at the base, and adjust as needed. Double-ring options and mix-and-match styles offer multiple ways to wear for a personalized fit." } },
+        { "type": "step", "settings": { "number": "3", "title": "ENJOY", "description": "Experience enhanced firmness, longer performance, and intense sensations" } },
+        { "type": "tip", "settings": { "text": "Use water-based lube for easier application" } },
+        { "type": "tip", "settings": { "text": "Start with larger sizes if you're new" } },
+        { "type": "tip", "settings": { "text": "Wear for recommended time only" } },
+        { "type": "tip", "settings": { "text": "Remove if any discomfort occurs" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

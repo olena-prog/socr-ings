@@ -1,0 +1,340 @@
+{% comment %}
+  Section: Testimonials
+  Scrollable review cards on dark gradient background with stats
+{% endcomment %}
+
+<section class="so-testimonials">
+  <div class="so-testimonials__glow so-testimonials__glow--tl"></div>
+  <div class="so-testimonials__glow so-testimonials__glow--br"></div>
+
+  <div class="so-container so-testimonials__wrap">
+    <!-- Heading -->
+    <div class="so-testimonials__heading so-reveal">
+      <h2>{{ section.settings.heading | default: 'Real Reviews From Real Customers' }}</h2>
+      <p>{{ section.settings.subheading | default: 'Join thousands of satisfied customers experiencing better intimacy' }}</p>
+
+      <div class="so-testimonials__stats">
+        <div class="so-testimonials__stat">
+          <div class="so-stars">
+            {% for i in (1..5) %}
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            {% endfor %}
+          </div>
+          <span class="so-testimonials__stat-value">{{ section.settings.rating | default: '4.8/5' }}</span>
+        </div>
+        <div class="so-testimonials__stat">
+          <span class="so-testimonials__stat-value">{{ section.settings.review_count | default: '12,450+' }}</span>
+          <span class="so-testimonials__stat-label">Reviews</span>
+        </div>
+        <div class="so-testimonials__stat">
+          <span class="so-testimonials__stat-value">{{ section.settings.customer_count | default: '100,000+' }}</span>
+          <span class="so-testimonials__stat-label">Customers</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carousel -->
+    <div class="so-carousel so-reveal" data-delay="200">
+      <div class="so-carousel-track">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'testimonial' -%}
+            <div class="so-testimonials__card so-hover-lift" {{ block.shopify_attributes }}>
+              <div class="so-testimonials__card-top">
+                <span class="so-testimonials__card-icon">{{ block.settings.icon }}</span>
+                <svg class="so-testimonials__card-quote" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" opacity="0.4" style="color: var(--so-accent-yellow);"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+              </div>
+              <div class="so-stars so-testimonials__card-stars">
+                {% for i in (1..5) %}
+                  <svg viewBox="0 0 24 24" style="width: 0.875rem; height: 0.875rem;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                {% endfor %}
+              </div>
+              <p class="so-testimonials__card-text">"{{ block.settings.text }}"</p>
+              <div class="so-testimonials__card-footer">
+                <p class="so-testimonials__card-name">{{ block.settings.name }}</p>
+                {%- if block.settings.verified -%}
+                  <p class="so-testimonials__card-verified">✓ Verified Purchase</p>
+                {%- endif -%}
+                {%- if block.settings.product != blank -%}
+                  <p class="so-testimonials__card-product">{{ block.settings.product }}</p>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="so-testimonials__swipe-hint">← Swipe to read more →</div>
+
+    <!-- Bottom CTA -->
+    {%- if section.settings.cta_text != blank -%}
+      <div class="so-testimonials__cta so-reveal" data-delay="300">
+        <a href="{{ section.settings.cta_link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--white">
+          {{ section.settings.cta_text }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+  .so-testimonials {
+    padding: 2.5rem 0 3rem;
+    background: linear-gradient(135deg, #450a0a, #7f1d1d, #4c0519);
+    position: relative;
+    overflow: hidden;
+  }
+  .so-testimonials__glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .so-testimonials__glow--tl { top: 5rem; left: 2.5rem; width: 12rem; height: 12rem; background: rgba(239,68,68,0.15); }
+  .so-testimonials__glow--br { bottom: 5rem; right: 2.5rem; width: 16rem; height: 16rem; background: rgba(249,115,22,0.1); }
+
+  .so-testimonials__wrap { position: relative; z-index: 10; }
+
+  .so-testimonials__heading {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .so-testimonials__heading h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 0.75rem;
+    line-height: 1.1;
+  }
+  .so-testimonials__heading p {
+    font-size: clamp(0.875rem, 2vw, 1.125rem);
+    color: rgba(255,255,255,0.8);
+    max-width: 40rem;
+    margin: 0 auto 1rem;
+  }
+
+  .so-testimonials__stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (min-width: 640px) {
+    .so-testimonials__stats { flex-direction: row; gap: 1rem; }
+  }
+  .so-testimonials__stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 0.5rem 0.75rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255,255,255,0.2);
+    width: 100%;
+    justify-content: center;
+  }
+  @media (min-width: 640px) {
+    .so-testimonials__stat { width: auto; }
+  }
+  .so-testimonials__stat-value {
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+  .so-testimonials__stat-label {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.75rem;
+  }
+  .so-testimonials__stat .so-stars svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  /* Cards */
+  .so-testimonials__card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .so-testimonials__card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(141,4,4,0.1), rgba(255,183,0,0.1));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .so-testimonials__card:hover::before { opacity: 1; }
+  .so-testimonials__card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    position: relative;
+    z-index: 2;
+  }
+  .so-testimonials__card-icon { font-size: 1.5rem; }
+  .so-testimonials__card-stars {
+    margin-bottom: 0.75rem;
+    position: relative;
+    z-index: 2;
+  }
+  .so-testimonials__card-text {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.6;
+    flex-grow: 1;
+    margin: 0 0 1rem;
+    position: relative;
+    z-index: 2;
+  }
+  .so-testimonials__card-footer {
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    z-index: 2;
+  }
+  .so-testimonials__card-name {
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.875rem;
+    margin: 0;
+  }
+  .so-testimonials__card-verified {
+    font-size: 0.75rem;
+    color: var(--so-accent-yellow);
+    margin: 0.25rem 0 0;
+  }
+  .so-testimonials__card-product {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    margin: 0.25rem 0 0;
+  }
+
+  .so-testimonials__swipe-hint {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.75rem;
+  }
+  @media (min-width: 1024px) {
+    .so-testimonials__swipe-hint { display: none; }
+  }
+
+  .so-testimonials__cta {
+    text-align: center;
+    margin-top: 2rem;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "so-testimonials-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real Reviews From Real Customers"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Join thousands of satisfied customers experiencing better intimacy"
+    },
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Rating display",
+      "default": "4.8/5"
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Review count",
+      "default": "12,450+"
+    },
+    {
+      "type": "text",
+      "id": "customer_count",
+      "label": "Customer count",
+      "default": "100,000+"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA text",
+      "default": "Try Cock Rings Today →"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Jordan M."
+        },
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Emoji icon",
+          "default": "💑"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Review text"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified purchase",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "product",
+          "label": "Product name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "testimonial", "settings": { "name": "Jordan M.", "icon": "💑", "text": "Perfect for couples! The vibration adds something special for both of us. Comfortable, easy to use, and the battery lasts surprisingly long.", "product": "Screaming O® Original" } },
+        { "type": "testimonial", "settings": { "name": "Chris T.", "icon": "🎯", "text": "I was nervous to try my first cock ring, but the Ring O x3 made it easy. Having 3 sizes to experiment with took all the guesswork out.", "product": "Ring O x3" } },
+        { "type": "testimonial", "settings": { "name": "John H.", "icon": "✨", "text": "The Ritz rings are super soft and stretch more easily than regular rings. Great for longer wear with less chafing.", "product": "Ring O Ritz" } },
+        { "type": "testimonial", "settings": { "name": "John Hanberry", "icon": "💪", "text": "Been using plain Ring-O's for years, just tried the Ranglers. Same good snug fit but wider. Love it!", "product": "Ring O Ranglers - Outlaw" } },
+        { "type": "testimonial", "settings": { "name": "Ring Bearer", "icon": "👫", "text": "Very comfortable and easy to wear. My wife and I have found creative ways to make it part of our intimate time together.", "product": "Ring O Pro XL" } },
+        { "type": "testimonial", "settings": { "name": "Mike T.", "icon": "🔥", "text": "I was looking for a larger size and these fit perfectly. Super stretchy and comfortable—no pinching or discomfort.", "product": "Ring O Biggies" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

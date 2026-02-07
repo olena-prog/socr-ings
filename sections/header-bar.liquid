@@ -1,0 +1,83 @@
+{% comment %}
+  Section: Header Bar
+  Sticky header with optional free shipping banner
+{% endcomment %}
+
+<header class="so-header" id="so-header">
+  {%- if section.settings.show_banner -%}
+    <div class="so-header__banner">
+      <a href="{{ section.settings.banner_link }}" target="_blank" rel="noopener noreferrer">
+        {{ section.settings.banner_text }}
+      </a>
+    </div>
+  {%- endif -%}
+</header>
+
+<style>
+  .so-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    background: rgba(255,255,255,0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 2px solid rgba(141,4,4,0.1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+  .so-header__banner {
+    background: {{ section.settings.banner_bg_color }};
+    text-align: center;
+    padding: 0.5rem 1rem;
+  }
+  .so-header__banner a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .so-header__banner a:hover {
+    text-decoration: underline;
+  }
+  @media (min-width: 768px) {
+    .so-header__banner a { font-size: 1rem; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Header Bar",
+  "tag": "section",
+  "class": "so-header-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_banner",
+      "label": "Show shipping banner",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "banner_text",
+      "label": "Banner text",
+      "default": "FREE SHIPPING on orders $40 or more"
+    },
+    {
+      "type": "url",
+      "id": "banner_link",
+      "label": "Banner link"
+    },
+    {
+      "type": "color",
+      "id": "banner_bg_color",
+      "label": "Banner background color",
+      "default": "#8d0404"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Header Bar"
+    }
+  ]
+}
+{% endschema %}
