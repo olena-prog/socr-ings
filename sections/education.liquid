@@ -3,116 +3,128 @@
   "What's a Cock Ring & Why Use One?" — benefit cards + tip box + blog link
 {% endcomment %}
 
-<section class="so-education">
-  <div class="so-education__glow so-education__glow--tl"></div>
-  <div class="so-education__glow so-education__glow--br"></div>
+<div id="so-education-{{ section.id }}">
+  <section class="so-education">
+    <div class="so-education__glow so-education__glow--tl"></div>
+    <div class="so-education__glow so-education__glow--br"></div>
 
-  <div class="so-container so-education__wrap">
-    <!-- Heading -->
-    <div class="so-education__heading so-reveal">
-      <span class="so-badge" style="background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff;">
-        💡 {{ section.settings.badge_text | default: 'Learn More' }}
-      </span>
-      <h2>{{ section.settings.heading | default: "What's a Cock Ring & Why Use One?" }}</h2>
-      <p>{{ section.settings.subheading | default: 'Cock rings help maintain firmness and intensify sensation, designed for confidence, connection, and fun' }}</p>
-    </div>
+    <div class="so-container so-education__wrap">
+      <!-- Heading -->
+      <div class="so-education__heading so-reveal">
+        <span class="so-badge so-education__badge">
+          💡 {{ section.settings.badge_text | default: 'Learn More' }}
+        </span>
+        <h2>{{ section.settings.heading | default: "What's a Cock Ring & Why Use One?" }}</h2>
+        <p>{{ section.settings.subheading | default: 'Cock rings help maintain firmness and intensify sensation, designed for confidence, connection, and fun' }}</p>
+      </div>
 
-    <!-- Benefit Cards -->
-    <div class="so-education__benefits so-reveal" data-delay="200">
-      {%- for block in section.blocks -%}
-        {%- if block.type == 'benefit' -%}
-          <div class="so-education__benefit-card so-card so-hover-lift" {{ block.shopify_attributes }}>
-            <div class="so-education__benefit-icon" style="background: linear-gradient(135deg, var(--so-primary), var(--so-primary-glow));">
-              {%- case block.settings.icon -%}
-                {%- when 'clock' -%}
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                {%- when 'heart' -%}
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                {%- when 'sparkles' -%}
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5z"/></svg>
-              {%- endcase -%}
+      <!-- Benefit Cards -->
+      <div class="so-education__benefits so-reveal" data-delay="200">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'benefit' -%}
+            <div class="so-education__benefit-card so-card so-hover-lift" {{ block.shopify_attributes }}>
+              <div class="so-education__benefit-icon">
+                {%- case block.settings.icon -%}
+                  {%- when 'clock' -%}
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  {%- when 'heart' -%}
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  {%- when 'sparkles' -%}
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5z"/></svg>
+                {%- endcase -%}
+              </div>
+              <h3>{{ block.settings.title }}</h3>
+              <p>{{ block.settings.description }}</p>
             </div>
-            <h3>{{ block.settings.title }}</h3>
-            <p>{{ block.settings.description }}</p>
-          </div>
-        {%- endif -%}
-      {%- endfor -%}
-    </div>
-
-    <!-- First Timer Tip -->
-    {%- if section.settings.show_tip_box -%}
-      <div class="so-education__tip so-reveal" data-delay="300">
-        <div class="so-education__tip-inner">
-          <p class="so-education__tip-emoji">💡</p>
-          <p class="so-education__tip-title">{{ section.settings.tip_title | default: 'First Timer?' }}</p>
-          <p class="so-education__tip-text">{{ section.settings.tip_text | default: "First time? Start with Ring O x3 – three sizes in one pack, so no need to stress about fit. You'll find the perfect one!" }}</p>
-          {%- if section.settings.tip_cta_text != blank -%}
-            <a href="{{ section.settings.tip_cta_link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--secondary">
-              {{ section.settings.tip_cta_text }}
-            </a>
           {%- endif -%}
-        </div>
+        {%- endfor -%}
       </div>
-    {%- endif -%}
 
-    <!-- Blog Link -->
-    {%- if section.settings.blog_link != blank -%}
-      <div class="so-education__blog so-reveal" data-delay="400">
-        <div class="so-education__blog-inner">
-          <p class="so-education__blog-label">Want to learn more?</p>
-          <a href="{{ section.settings.blog_link }}" target="_blank" rel="noopener noreferrer" class="so-education__blog-link">
-            <span>Read Our Blog:</span>
-            <span>Everything You Need to Know <span class="so-education__blog-arrow">→</span></span>
-          </a>
+      <!-- First Timer Tip -->
+      {%- if section.settings.show_tip_box -%}
+        <div class="so-education__tip so-reveal" data-delay="300">
+          <div class="so-education__tip-inner">
+            <p class="so-education__tip-emoji">💡</p>
+            <p class="so-education__tip-title">{{ section.settings.tip_title | default: 'First Timer?' }}</p>
+            <p class="so-education__tip-text">{{ section.settings.tip_text | default: "First time? Start with Ring O x3 – three sizes in one pack, so no need to stress about fit. You'll find the perfect one!" }}</p>
+            {%- if section.settings.tip_cta_text != blank -%}
+              <a href="{{ section.settings.tip_cta_link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--secondary">
+                {{ section.settings.tip_cta_text }}
+              </a>
+            {%- endif -%}
+          </div>
         </div>
-      </div>
-    {%- endif -%}
-  </div>
-</section>
+      {%- endif -%}
+
+      <!-- Blog Link -->
+      {%- if section.settings.blog_link != blank -%}
+        <div class="so-education__blog so-reveal" data-delay="400">
+          <div class="so-education__blog-inner">
+            <p class="so-education__blog-label">Want to learn more?</p>
+            <a href="{{ section.settings.blog_link }}" target="_blank" rel="noopener noreferrer" class="so-education__blog-link">
+              <span>Read Our Blog:</span>
+              <span>Everything You Need to Know <span class="so-education__blog-arrow">→</span></span>
+            </a>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
 
 <style>
-  .so-education {
+  /* Rule 3: All selectors scoped to #so-education-{{ section.id }} */
+
+  #so-education-{{ section.id }} .so-education {
     padding: 4rem 0 5rem;
     background: linear-gradient(135deg, #fee2e2, #fff, rgba(254,202,202,0.6));
     position: relative;
     overflow: hidden;
   }
-  .so-education__glow {
+  #so-education-{{ section.id }} .so-education__glow {
     position: absolute;
     border-radius: 50%;
     filter: blur(60px);
     pointer-events: none;
   }
-  .so-education__glow--tl { top: 10rem; left: 5rem; width: 24rem; height: 24rem; background: rgba(252,165,165,0.4); }
-  .so-education__glow--br { bottom: 5rem; right: 8rem; width: 20rem; height: 20rem; background: rgba(248,113,113,0.4); }
+  #so-education-{{ section.id }} .so-education__glow--tl { top: 10rem; left: 5rem; width: 24rem; height: 24rem; background: rgba(252,165,165,0.4); }
+  #so-education-{{ section.id }} .so-education__glow--br { bottom: 5rem; right: 8rem; width: 20rem; height: 20rem; background: rgba(248,113,113,0.4); }
 
-  .so-education__wrap {
+  #so-education-{{ section.id }} .so-education__wrap {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  .so-education__heading {
+  #so-education-{{ section.id }} .so-education__heading {
     text-align: center;
     max-width: 56rem;
     margin-bottom: 2.5rem;
   }
-  .so-education__heading .so-badge { margin-bottom: 1.5rem; }
-  .so-education__heading h2 {
-    font-size: clamp(2rem, 5vw, 4rem);
+  #so-education-{{ section.id }} .so-education__heading .so-badge { margin-bottom: 1.5rem; }
+
+  /* Rule 7: Badge inline style moved to scoped CSS */
+  #so-education-{{ section.id }} .so-education__badge {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+  }
+
+  /* Rule 4/6: heading_size range slider drives font-size */
+  #so-education-{{ section.id }} .so-education__heading h2 {
+    font-size: clamp(calc({{ section.settings.heading_size }}px * 0.5), 5vw, {{ section.settings.heading_size }}px);
     font-weight: 800;
-    color: var(--so-foreground);
+    color: {{ section.settings.color_heading }};
     margin: 0 0 1rem;
     line-height: 1.1;
   }
-  .so-education__heading p {
+  #so-education-{{ section.id }} .so-education__heading p {
     font-size: clamp(1rem, 2vw, 1.5rem);
-    color: var(--so-muted);
+    color: {{ section.settings.color_text }};
     line-height: 1.6;
   }
 
   /* Benefits */
-  .so-education__benefits {
+  #so-education-{{ section.id }} .so-education__benefits {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -120,10 +132,10 @@
     max-width: 70rem;
     width: 100%;
   }
-  .so-education__benefit-card {
+  #so-education-{{ section.id }} .so-education__benefit-card {
     padding: 1.5rem 2rem;
     border: 2px solid rgba(141,4,4,0.1);
-    border-radius: var(--so-radius);
+    border-radius: 1.5rem;
     text-align: center;
     width: 100%;
     max-width: 24rem;
@@ -135,12 +147,14 @@
     justify-content: center;
   }
   @media (min-width: 768px) {
-    .so-education__benefit-card { width: calc(50% - 0.75rem); }
+    #so-education-{{ section.id }} .so-education__benefit-card { width: calc(50% - 0.75rem); }
   }
   @media (min-width: 1024px) {
-    .so-education__benefit-card { width: calc(33.333% - 1rem); }
+    #so-education-{{ section.id }} .so-education__benefit-card { width: calc(33.333% - 1rem); }
   }
-  .so-education__benefit-icon {
+
+  /* Rule 7: Benefit-icon inline gradient moved to CSS; Rule 2: var(--so-primary/glow) replaced */
+  #so-education-{{ section.id }} .so-education__benefit-icon {
     width: 4rem;
     height: 4rem;
     border-radius: 50%;
@@ -151,39 +165,40 @@
     margin-bottom: 1.5rem;
     box-shadow: 0 8px 20px rgba(0,0,0,0.1);
     transition: transform 0.3s;
+    background: linear-gradient(135deg, {{ section.settings.color_primary }}, {{ section.settings.color_primary_glow }});
   }
   @media (min-width: 768px) {
-    .so-education__benefit-icon { width: 5rem; height: 5rem; }
+    #so-education-{{ section.id }} .so-education__benefit-icon { width: 5rem; height: 5rem; }
   }
-  .so-education__benefit-card:hover .so-education__benefit-icon {
+  #so-education-{{ section.id }} .so-education__benefit-card:hover .so-education__benefit-icon {
     transform: scale(1.1) rotate(12deg);
   }
-  .so-education__benefit-card h3 {
+  #so-education-{{ section.id }} .so-education__benefit-card h3 {
     font-size: clamp(1.25rem, 2vw, 1.75rem);
     font-weight: 800;
     margin: 0 0 0.75rem;
-    color: var(--so-foreground);
+    color: {{ section.settings.color_heading }};
   }
-  .so-education__benefit-card p {
-    color: var(--so-muted);
+  #so-education-{{ section.id }} .so-education__benefit-card p {
+    color: {{ section.settings.color_text }};
     font-size: 1rem;
     line-height: 1.6;
     margin: 0;
   }
   @media (min-width: 768px) {
-    .so-education__benefit-card p { font-size: 1.125rem; }
+    #so-education-{{ section.id }} .so-education__benefit-card p { font-size: 1.125rem; }
   }
 
   /* Tip Box */
-  .so-education__tip {
+  #so-education-{{ section.id }} .so-education__tip {
     margin-top: 2.5rem;
     width: 100%;
     max-width: 48rem;
   }
-  .so-education__tip-inner {
+  #so-education-{{ section.id }} .so-education__tip-inner {
     background: linear-gradient(135deg, rgba(141,4,4,0.1), rgba(255,183,0,0.1));
     padding: 1.5rem 2.5rem;
-    border-radius: var(--so-radius);
+    border-radius: 1.5rem;
     border: 2px solid rgba(141,4,4,0.2);
     box-shadow: 0 4px 15px rgba(0,0,0,0.06);
     display: flex;
@@ -191,33 +206,33 @@
     align-items: center;
     text-align: center;
   }
-  .so-education__tip-emoji { font-size: 1.5rem; margin: 0 0 0.5rem; }
-  .so-education__tip-title {
+  #so-education-{{ section.id }} .so-education__tip-emoji { font-size: 1.5rem; margin: 0 0 0.5rem; }
+  #so-education-{{ section.id }} .so-education__tip-title {
     font-size: 1.125rem;
     font-weight: 700;
     margin: 0 0 0.5rem;
-    color: var(--so-foreground);
+    color: {{ section.settings.color_heading }};
   }
-  .so-education__tip-text {
+  #so-education-{{ section.id }} .so-education__tip-text {
     font-size: 0.875rem;
-    color: var(--so-muted);
+    color: {{ section.settings.color_text }};
     line-height: 1.6;
     margin: 0 0 1rem;
   }
   @media (min-width: 768px) {
-    .so-education__tip-inner { padding: 2rem 3rem; }
-    .so-education__tip-emoji { font-size: 2rem; }
-    .so-education__tip-title { font-size: 1.25rem; }
-    .so-education__tip-text { font-size: 1rem; }
+    #so-education-{{ section.id }} .so-education__tip-inner { padding: 2rem 3rem; }
+    #so-education-{{ section.id }} .so-education__tip-emoji { font-size: 2rem; }
+    #so-education-{{ section.id }} .so-education__tip-title { font-size: 1.25rem; }
+    #so-education-{{ section.id }} .so-education__tip-text { font-size: 1rem; }
   }
 
   /* Blog Link */
-  .so-education__blog {
+  #so-education-{{ section.id }} .so-education__blog {
     margin-top: 2rem;
     width: 100%;
     max-width: 40rem;
   }
-  .so-education__blog-inner {
+  #so-education-{{ section.id }} .so-education__blog-inner {
     background: rgba(255,255,255,0.8);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -228,38 +243,38 @@
     text-align: center;
     transition: box-shadow 0.3s;
   }
-  .so-education__blog-inner:hover {
+  #so-education-{{ section.id }} .so-education__blog-inner:hover {
     box-shadow: 0 8px 25px rgba(0,0,0,0.1);
   }
-  .so-education__blog-label {
+  #so-education-{{ section.id }} .so-education__blog-label {
     font-size: 0.875rem;
-    color: var(--so-muted);
+    color: {{ section.settings.color_text }};
     margin: 0 0 0.75rem;
   }
-  .so-education__blog-link {
+  #so-education-{{ section.id }} .so-education__blog-link {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 0.25rem;
-    color: var(--so-primary);
+    color: {{ section.settings.color_primary }};
     font-weight: 700;
     font-size: 0.875rem;
     text-decoration: none;
     transition: color 0.3s;
   }
-  .so-education__blog-link:hover { color: var(--so-primary-glow); }
-  .so-education__blog-arrow {
+  #so-education-{{ section.id }} .so-education__blog-link:hover { color: {{ section.settings.color_primary_glow }}; }
+  #so-education-{{ section.id }} .so-education__blog-arrow {
     display: inline-block;
     transition: transform 0.3s;
   }
-  .so-education__blog-link:hover .so-education__blog-arrow {
+  #so-education-{{ section.id }} .so-education__blog-link:hover .so-education__blog-arrow {
     transform: translateX(4px);
   }
   @media (min-width: 768px) {
-    .so-education__blog-inner { padding: 2rem 3rem; }
-    .so-education__blog-label { font-size: 1rem; }
-    .so-education__blog-link { font-size: 1.125rem; }
+    #so-education-{{ section.id }} .so-education__blog-inner { padding: 2rem 3rem; }
+    #so-education-{{ section.id }} .so-education__blog-label { font-size: 1rem; }
+    #so-education-{{ section.id }} .so-education__blog-link { font-size: 1.125rem; }
   }
 </style>
 
@@ -320,6 +335,60 @@
       "type": "url",
       "id": "blog_link",
       "label": "Blog link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_primary",
+      "label": "Primary color",
+      "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "color_primary_glow",
+      "label": "Primary glow",
+      "default": "#a51b1b"
+    },
+    {
+      "type": "color",
+      "id": "color_primary_light",
+      "label": "Primary light",
+      "default": "#ef4444"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading color",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text color",
+      "default": "#6b7280"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Accent color",
+      "default": "#FFB700"
+    },
+    {
+      "type": "header",
+      "content": "Text sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (px)",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 60
     }
   ],
   "blocks": [

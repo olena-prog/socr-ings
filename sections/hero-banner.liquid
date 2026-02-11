@@ -3,85 +3,118 @@
   Full-width hero with background images, headline, badges, and CTAs
 {% endcomment %}
 
-<section class="so-hero">
-  <div class="so-hero__bg">
-    {%- if section.settings.bg_mobile != blank -%}
-      <img
-        src="{{ section.settings.bg_mobile | image_url: width: 1080 }}"
-        alt=""
-        class="so-hero__bg-img so-hero__bg-img--mobile"
-        loading="eager"
-      />
-    {%- endif -%}
-    {%- if section.settings.bg_desktop != blank -%}
-      <img
-        src="{{ section.settings.bg_desktop | image_url: width: 1920 }}"
-        alt=""
-        class="so-hero__bg-img so-hero__bg-img--desktop"
-        loading="eager"
-      />
-    {%- endif -%}
-    <div class="so-hero__overlay"></div>
-  </div>
+{%- comment -%} Precompute RGBA values from color settings {%- endcomment -%}
+{%- assign r_overlay = section.settings.overlay_color | color_extract: 'red' -%}
+{%- assign g_overlay = section.settings.overlay_color | color_extract: 'green' -%}
+{%- assign b_overlay = section.settings.overlay_color | color_extract: 'blue' -%}
+{%- assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0 -%}
 
-  <div class="so-container so-hero__content">
-    <div class="so-hero__inner">
-      <!-- Rating badge -->
-      <div class="so-reveal" data-delay="100">
-        <div class="so-hero__rating-badge">
-          <span class="so-hero__stars">⭐⭐⭐⭐⭐</span>
-          <span class="so-hero__rating-text--full">{{ section.settings.rating_text | default: '4.8/5 Stars • 100K+ Happy Customers' }}</span>
-          <span class="so-hero__rating-text--short">{{ section.settings.rating_text_short | default: '4.8/5 • 100K+ Customers' }}</span>
+{%- assign r_badge = section.settings.badge_bg | color_extract: 'red' -%}
+{%- assign g_badge = section.settings.badge_bg | color_extract: 'green' -%}
+{%- assign b_badge = section.settings.badge_bg | color_extract: 'blue' -%}
+{%- assign badge_alpha = section.settings.badge_bg_opacity | divided_by: 100.0 -%}
+
+{%- assign r_pill = section.settings.pill_bg | color_extract: 'red' -%}
+{%- assign g_pill = section.settings.pill_bg | color_extract: 'green' -%}
+{%- assign b_pill = section.settings.pill_bg | color_extract: 'blue' -%}
+{%- assign pill_alpha = section.settings.pill_bg_opacity | divided_by: 100.0 -%}
+{%- assign pill_hover_alpha = section.settings.pill_bg_opacity | plus: 10 | divided_by: 100.0 -%}
+
+{%- assign r_glow = section.settings.product_name_glow | color_extract: 'red' -%}
+{%- assign g_glow = section.settings.product_name_glow | color_extract: 'green' -%}
+{%- assign b_glow = section.settings.product_name_glow | color_extract: 'blue' -%}
+
+{%- assign r_sec_bg = section.settings.btn_secondary_bg | color_extract: 'red' -%}
+{%- assign g_sec_bg = section.settings.btn_secondary_bg | color_extract: 'green' -%}
+{%- assign b_sec_bg = section.settings.btn_secondary_bg | color_extract: 'blue' -%}
+{%- assign sec_bg_alpha = section.settings.btn_secondary_bg_opacity | divided_by: 100.0 -%}
+
+<div id="so-hero-banner-{{ section.id }}">
+  <div class="so-hero">
+    <div class="so-hero__bg">
+      {%- if section.settings.bg_mobile != blank -%}
+        <img
+          src="{{ section.settings.bg_mobile | image_url: width: 1080 }}"
+          alt=""
+          class="so-hero__bg-img so-hero__bg-img--mobile"
+          width="{{ section.settings.bg_mobile.width }}"
+          height="{{ section.settings.bg_mobile.height }}"
+          loading="eager"
+        />
+      {%- endif -%}
+      {%- if section.settings.bg_desktop != blank -%}
+        <img
+          src="{{ section.settings.bg_desktop | image_url: width: 1920 }}"
+          alt=""
+          class="so-hero__bg-img so-hero__bg-img--desktop"
+          width="{{ section.settings.bg_desktop.width }}"
+          height="{{ section.settings.bg_desktop.height }}"
+          loading="eager"
+        />
+      {%- endif -%}
+      <div class="so-hero__overlay"></div>
+    </div>
+
+    <div class="so-container so-hero__content">
+      <div class="so-hero__inner">
+        <!-- Rating badge -->
+        <div class="so-reveal" data-delay="100">
+          <div class="so-hero__rating-badge">
+            <span class="so-hero__stars">&#11088;&#11088;&#11088;&#11088;&#11088;</span>
+            <span class="so-hero__rating-text--full">{{ section.settings.rating_text | default: '4.8/5 Stars &#8226; 100K+ Happy Customers' }}</span>
+            <span class="so-hero__rating-text--short">{{ section.settings.rating_text_short | default: '4.8/5 &#8226; 100K+ Customers' }}</span>
+          </div>
         </div>
-      </div>
 
-      <!-- Headline -->
-      <div class="so-reveal" data-delay="200">
-        <h1 class="so-hero__title">{{ section.settings.heading | default: 'BEST-SELLING COCK RING:' }}</h1>
-      </div>
+        <!-- Headline -->
+        <div class="so-reveal" data-delay="200">
+          <h1 class="so-hero__title">{{ section.settings.heading | default: 'BEST-SELLING COCK RING:' }}</h1>
+        </div>
 
-      <!-- Subheading -->
-      <div class="so-reveal" data-delay="300">
-        <p class="so-hero__subtitle">
-          <span class="so-hero__product-name">{{ section.settings.product_name | default: 'Ring O' }}</span>
-        </p>
-      </div>
+        <!-- Subheading -->
+        <div class="so-reveal" data-delay="300">
+          <p class="so-hero__subtitle">
+            <span class="so-hero__product-name">{{ section.settings.product_name | default: 'Ring O' }}</span>
+          </p>
+        </div>
 
-      <!-- Feature badges -->
-      <div class="so-reveal" data-delay="400">
-        <div class="so-hero__features">
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'feature_badge' -%}
-              <div class="so-hero__feature-pill" {{ block.shopify_attributes }}>
-                <svg class="so-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>{{ block.settings.text }}</span>
-              </div>
+        <!-- Feature badges -->
+        <div class="so-reveal" data-delay="400">
+          <div class="so-hero__features">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'feature_badge' -%}
+                <div class="so-hero__feature-pill" {{ block.shopify_attributes }}>
+                  <svg class="so-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>{{ block.settings.text }}</span>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="so-reveal" data-delay="500">
+          <div class="so-hero__ctas">
+            {%- if section.settings.cta_primary_text != blank -%}
+              <a href="{{ section.settings.cta_primary_link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--primary so-btn--lg">
+                {{ section.settings.cta_primary_text }}
+              </a>
             {%- endif -%}
-          {%- endfor -%}
-        </div>
-      </div>
-
-      <!-- CTAs -->
-      <div class="so-reveal" data-delay="500">
-        <div class="so-hero__ctas">
-          {%- if section.settings.cta_primary_text != blank -%}
-            <a href="{{ section.settings.cta_primary_link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--primary so-btn--lg">
-              {{ section.settings.cta_primary_text }}
-            </a>
-          {%- endif -%}
-          {%- if section.settings.cta_secondary_text != blank -%}
-            <a href="{{ section.settings.cta_secondary_link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--outline so-btn--lg">
-              {{ section.settings.cta_secondary_text }}
-            </a>
-          {%- endif -%}
+            {%- if section.settings.cta_secondary_text != blank -%}
+              <a href="{{ section.settings.cta_secondary_link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--outline so-btn--lg">
+                {{ section.settings.cta_secondary_text }}
+              </a>
+            {%- endif -%}
+          </div>
         </div>
       </div>
     </div>
   </div>
-</section>
+</div>
 
 <style>
-  .so-hero {
+  /* Hero container */
+  #so-hero-banner-{{ section.id }} .so-hero {
     position: relative;
     aspect-ratio: 9 / 16;
     min-height: 80vh;
@@ -93,92 +126,124 @@
     padding: 2rem 1rem;
   }
   @media (min-width: 640px) {
-    .so-hero { aspect-ratio: 16 / 10; }
+    #so-hero-banner-{{ section.id }} .so-hero {
+      aspect-ratio: 16 / 10;
+    }
   }
   @media (min-width: 1024px) {
-    .so-hero { aspect-ratio: 16 / 9; min-height: 60vh; padding: 3rem 1rem; }
+    #so-hero-banner-{{ section.id }} .so-hero {
+      aspect-ratio: 16 / 9;
+      min-height: 60vh;
+      padding: 3rem 1rem;
+    }
   }
 
-  .so-hero__bg {
+  /* Background */
+  #so-hero-banner-{{ section.id }} .so-hero__bg {
     position: absolute;
     inset: 0;
   }
-  .so-hero__bg-img {
+  #so-hero-banner-{{ section.id }} .so-hero__bg-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .so-hero__bg-img--desktop { display: none; }
-  @media (min-width: 1024px) {
-    .so-hero__bg-img--mobile { display: none; }
-    .so-hero__bg-img--desktop { display: block; }
+  #so-hero-banner-{{ section.id }} .so-hero__bg-img--desktop {
+    display: none;
   }
-  .so-hero__overlay {
+  @media (min-width: 1024px) {
+    #so-hero-banner-{{ section.id }} .so-hero__bg-img--mobile {
+      display: none;
+    }
+    #so-hero-banner-{{ section.id }} .so-hero__bg-img--desktop {
+      display: block;
+    }
+  }
+  #so-hero-banner-{{ section.id }} .so-hero__overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.4);
+    background: rgba({{ r_overlay }}, {{ g_overlay }}, {{ b_overlay }}, {{ overlay_alpha }});
   }
 
-  .so-hero__content {
+  /* Content */
+  #so-hero-banner-{{ section.id }} .so-hero__content {
     position: relative;
     z-index: 10;
   }
-  .so-hero__inner {
+  #so-hero-banner-{{ section.id }} .so-hero__inner {
     text-align: center;
     max-width: 80rem;
     margin: 0 auto;
   }
   @media (min-width: 1024px) {
-    .so-hero__inner { text-align: left; }
+    #so-hero-banner-{{ section.id }} .so-hero__inner {
+      text-align: left;
+    }
   }
 
-  .so-hero__rating-badge {
+  /* Rating badge */
+  #so-hero-banner-{{ section.id }} .so-hero__rating-badge {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: rgba(255,255,255,0.2);
+    background: rgba({{ r_badge }}, {{ g_badge }}, {{ b_badge }}, {{ badge_alpha }});
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    color: #fff;
+    color: {{ section.settings.badge_text }};
     padding: 0.5rem 1rem;
     border-radius: 9999px;
-    font-size: 0.75rem;
+    font-size: clamp(calc({{ section.settings.body_size }}px * 0.5), 5vw, calc({{ section.settings.body_size }}px * 0.75));
     font-weight: 700;
     letter-spacing: 0.03em;
     box-shadow: 0 4px 15px rgba(0,0,0,0.15);
     margin-bottom: 1.5rem;
   }
-  .so-hero__stars { font-size: 0.875rem; }
-  .so-hero__rating-text--full { display: none; }
+  #so-hero-banner-{{ section.id }} .so-hero__stars {
+    font-size: 0.875rem;
+  }
+  #so-hero-banner-{{ section.id }} .so-hero__rating-text--full {
+    display: none;
+  }
   @media (min-width: 640px) {
-    .so-hero__rating-text--full { display: inline; }
-    .so-hero__rating-text--short { display: none; }
-    .so-hero__stars { font-size: 1rem; }
-    .so-hero__rating-badge { font-size: 0.875rem; }
+    #so-hero-banner-{{ section.id }} .so-hero__rating-text--full {
+      display: inline;
+    }
+    #so-hero-banner-{{ section.id }} .so-hero__rating-text--short {
+      display: none;
+    }
+    #so-hero-banner-{{ section.id }} .so-hero__stars {
+      font-size: 1rem;
+    }
+    #so-hero-banner-{{ section.id }} .so-hero__rating-badge {
+      font-size: clamp(calc({{ section.settings.body_size }}px * 0.5), 5vw, calc({{ section.settings.body_size }}px * 0.875));
+    }
   }
 
-  .so-hero__title {
-    font-size: clamp(2rem, 6vw, 4.5rem);
+  /* Title */
+  #so-hero-banner-{{ section.id }} .so-hero__title {
+    font-size: clamp(calc({{ section.settings.heading_size }}px * 0.5), 5vw, {{ section.settings.heading_size }}px);
     font-weight: 800;
     line-height: 1.05;
-    color: #fff;
+    color: {{ section.settings.heading_color }};
     text-align: left;
     margin: 0 0 1rem;
   }
 
-  .so-hero__subtitle {
+  /* Subtitle / Product name */
+  #so-hero-banner-{{ section.id }} .so-hero__subtitle {
     text-align: left;
     margin: 1rem 0 0;
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-size: clamp(calc({{ section.settings.product_name_size }}px * 0.5), 5vw, {{ section.settings.product_name_size }}px);
   }
-  .so-hero__product-name {
+  #so-hero-banner-{{ section.id }} .so-hero__product-name {
     font-weight: 900;
-    color: #fff;
-    text-shadow: 0 4px 12px rgba(255,183,0,0.8);
-    font-size: clamp(2.5rem, 6vw, 3.75rem);
+    color: {{ section.settings.product_name_color }};
+    text-shadow: 0 4px 12px rgba({{ r_glow }}, {{ g_glow }}, {{ b_glow }}, 0.8);
+    font-size: clamp(calc({{ section.settings.product_name_size }}px * 0.5), 5vw, {{ section.settings.product_name_size }}px);
   }
 
-  .so-hero__features {
+  /* Feature pills */
+  #so-hero-banner-{{ section.id }} .so-hero__features {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 0.5rem;
@@ -187,51 +252,94 @@
     padding-top: 1rem;
   }
   @media (min-width: 1024px) {
-    .so-hero__features {
+    #so-hero-banner-{{ section.id }} .so-hero__features {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-start;
       margin: 1.5rem 0 0;
     }
   }
-  .so-hero__feature-pill {
+  #so-hero-banner-{{ section.id }} .so-hero__feature-pill {
     display: flex;
     align-items: center;
     gap: 0.375rem;
-    background: rgba(255,255,255,0.2);
+    background: rgba({{ r_pill }}, {{ g_pill }}, {{ b_pill }}, {{ pill_alpha }});
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     padding: 0.375rem 0.5rem;
     border-radius: 0.5rem;
     transition: all 0.3s;
     cursor: default;
-    color: #fff;
+    color: {{ section.settings.pill_text }};
   }
-  .so-hero__feature-pill:hover {
-    background: rgba(255,255,255,0.3);
+  #so-hero-banner-{{ section.id }} .so-hero__feature-pill:hover {
+    background: rgba({{ r_pill }}, {{ g_pill }}, {{ b_pill }}, {{ pill_hover_alpha }});
     transform: scale(1.05);
     box-shadow: 0 8px 25px rgba(0,0,0,0.15);
   }
-  .so-hero__feature-pill .so-check-icon {
+  #so-hero-banner-{{ section.id }} .so-hero__feature-pill .so-check-icon {
     width: 0.875rem;
     height: 0.875rem;
-    color: #fff;
+    color: {{ section.settings.pill_text }};
   }
-  .so-hero__feature-pill span {
-    font-size: 0.6875rem;
+  #so-hero-banner-{{ section.id }} .so-hero__feature-pill span {
+    font-size: clamp(calc({{ section.settings.body_size }}px * 0.5), 5vw, calc({{ section.settings.body_size }}px * 0.6875));
     font-weight: 700;
     white-space: nowrap;
   }
   @media (min-width: 640px) {
-    .so-hero__feature-pill {
+    #so-hero-banner-{{ section.id }} .so-hero__feature-pill {
       padding: 0.625rem 1rem;
       gap: 0.5rem;
     }
-    .so-hero__feature-pill .so-check-icon { width: 1.25rem; height: 1.25rem; }
-    .so-hero__feature-pill span { font-size: 0.875rem; }
+    #so-hero-banner-{{ section.id }} .so-hero__feature-pill .so-check-icon {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+    #so-hero-banner-{{ section.id }} .so-hero__feature-pill span {
+      font-size: clamp(calc({{ section.settings.body_size }}px * 0.5), 5vw, calc({{ section.settings.body_size }}px * 0.875));
+    }
   }
 
-  .so-hero__ctas {
+  /* Buttons */
+  #so-hero-banner-{{ section.id }} .so-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+    font-size: clamp(calc({{ section.settings.btn_size }}px * 0.5), 5vw, {{ section.settings.btn_size }}px);
+  }
+  #so-hero-banner-{{ section.id }} .so-btn--lg {
+    padding: 0.875rem 2rem;
+  }
+  #so-hero-banner-{{ section.id }} .so-btn--primary {
+    background: {{ section.settings.btn_primary_bg }};
+    color: {{ section.settings.btn_primary_text }};
+    border-color: {{ section.settings.btn_primary_border }};
+  }
+  #so-hero-banner-{{ section.id }} .so-btn--primary:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  }
+  #so-hero-banner-{{ section.id }} .so-btn--outline {
+    background: rgba({{ r_sec_bg }}, {{ g_sec_bg }}, {{ b_sec_bg }}, {{ sec_bg_alpha }});
+    color: {{ section.settings.btn_secondary_text }};
+    border-color: {{ section.settings.btn_secondary_border }};
+  }
+  #so-hero-banner-{{ section.id }} .so-btn--outline:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  }
+
+  /* CTA container */
+  #so-hero-banner-{{ section.id }} .so-hero__ctas {
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -239,10 +347,14 @@
     align-items: center;
   }
   @media (min-width: 640px) {
-    .so-hero__ctas { flex-direction: row; }
+    #so-hero-banner-{{ section.id }} .so-hero__ctas {
+      flex-direction: row;
+    }
   }
   @media (min-width: 1024px) {
-    .so-hero__ctas { justify-content: flex-start; }
+    #so-hero-banner-{{ section.id }} .so-hero__ctas {
+      justify-content: flex-start;
+    }
   }
 </style>
 
@@ -278,13 +390,13 @@
       "type": "text",
       "id": "rating_text",
       "label": "Rating text (desktop)",
-      "default": "4.8/5 Stars • 100K+ Happy Customers"
+      "default": "4.8/5 Stars \u2022 100K+ Happy Customers"
     },
     {
       "type": "text",
       "id": "rating_text_short",
       "label": "Rating text (mobile)",
-      "default": "4.8/5 • 100K+ Customers"
+      "default": "4.8/5 \u2022 100K+ Customers"
     },
     {
       "type": "text",
@@ -301,12 +413,178 @@
       "type": "text",
       "id": "cta_secondary_text",
       "label": "Secondary CTA text",
-      "default": "Shop All Rings →"
+      "default": "Shop All Rings \u2192"
     },
     {
       "type": "url",
       "id": "cta_secondary_link",
       "label": "Secondary CTA link"
+    },
+    { "type": "header", "content": "Colors" },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity (%)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "product_name_color",
+      "label": "Product name color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "product_name_glow",
+      "label": "Product name glow color",
+      "default": "#FFB700"
+    },
+    {
+      "type": "color",
+      "id": "badge_bg",
+      "label": "Badge background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "badge_bg_opacity",
+      "label": "Badge background opacity (%)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "badge_text",
+      "label": "Badge text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "pill_bg",
+      "label": "Pill background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "pill_bg_opacity",
+      "label": "Pill background opacity (%)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "pill_text",
+      "label": "Pill text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_primary_bg",
+      "label": "Primary button background",
+      "default": "#FFB700"
+    },
+    {
+      "type": "color",
+      "id": "btn_primary_text",
+      "label": "Primary button text",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "btn_primary_border",
+      "label": "Primary button border",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_bg",
+      "label": "Secondary button background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "btn_secondary_bg_opacity",
+      "label": "Secondary button background opacity (%)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 90
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_text",
+      "label": "Secondary button text",
+      "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "btn_secondary_border",
+      "label": "Secondary button border",
+      "default": "#ffffff"
+    },
+    { "type": "header", "content": "Text sizes" },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (px)",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "product_name_size",
+      "label": "Product name size (px)",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text size (px)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "btn_size",
+      "label": "Button text size (px)",
+      "min": 10,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 18
     }
   ],
   "blocks": [

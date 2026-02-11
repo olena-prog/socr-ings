@@ -3,58 +3,68 @@
   Full-width brand logo bar
 {% endcomment %}
 
-<section class="so-logo-bar">
-  <div class="so-logo-bar__inner">
-    <a href="{{ section.settings.logo_link | default: 'https://screamingo.com' }}" target="_blank" rel="noopener noreferrer" class="so-logo-bar__link">
-      {%- if section.settings.logo != blank -%}
-        <img
-          src="{{ section.settings.logo | image_url: width: 900 }}"
-          alt="{{ section.settings.logo_alt | default: 'Screaming O Logo' }}"
-          class="so-logo-bar__img"
-          width="450"
-          height="64"
-          loading="eager"
-        />
-      {%- else -%}
-        <span class="so-logo-bar__text">SCREAMING O</span>
-      {%- endif -%}
-    </a>
+<div id="so-logo-section-{{ section.id }}">
+  <div class="so-logo-bar">
+    <div class="so-logo-bar__inner">
+      <a href="{{ section.settings.logo_link | default: 'https://screamingo.com' }}" target="_blank" rel="noopener noreferrer" class="so-logo-bar__link">
+        {%- if section.settings.logo != blank -%}
+          <img
+            src="{{ section.settings.logo | image_url: width: 900 }}"
+            alt="{{ section.settings.logo_alt | default: 'Screaming O Logo' }}"
+            class="so-logo-bar__img"
+            width="{{ section.settings.logo.width }}"
+            height="{{ section.settings.logo.height }}"
+            loading="eager"
+          />
+        {%- else -%}
+          <span class="so-logo-bar__text">SCREAMING O</span>
+        {%- endif -%}
+      </a>
+    </div>
   </div>
-</section>
+</div>
 
 <style>
-  .so-logo-bar {
-    background: {{ section.settings.bg_color | default: '#8d0404' }};
+  #so-logo-section-{{ section.id }} .so-logo-bar {
+    background: {{ section.settings.bg_color }};
     padding: 0.5rem 0;
     display: flex;
     justify-content: center;
     align-items: center;
   }
   @media (min-width: 768px) {
-    .so-logo-bar { padding: 0.75rem 0; }
+    #so-logo-section-{{ section.id }} .so-logo-bar {
+      padding: 0.75rem 0;
+    }
   }
-  .so-logo-bar__inner {
+  #so-logo-section-{{ section.id }} .so-logo-bar__inner {
     display: flex;
     justify-content: center;
   }
-  .so-logo-bar__link {
+  #so-logo-section-{{ section.id }} .so-logo-bar__link {
     display: block;
   }
-  .so-logo-bar__img {
-    height: 3rem;
+  #so-logo-section-{{ section.id }} .so-logo-bar__img {
+    height: calc({{ section.settings.logo_height }}px * 0.75);
     width: auto;
     max-width: 320px;
     object-fit: contain;
   }
   @media (min-width: 768px) {
-    .so-logo-bar__img { height: 3.5rem; max-width: 380px; }
+    #so-logo-section-{{ section.id }} .so-logo-bar__img {
+      height: calc({{ section.settings.logo_height }}px * 0.875);
+      max-width: 380px;
+    }
   }
   @media (min-width: 1024px) {
-    .so-logo-bar__img { height: 4rem; max-width: 450px; }
+    #so-logo-section-{{ section.id }} .so-logo-bar__img {
+      height: {{ section.settings.logo_height }}px;
+      max-width: 450px;
+    }
   }
-  .so-logo-bar__text {
-    color: #fff;
-    font-size: 2rem;
+  #so-logo-section-{{ section.id }} .so-logo-bar__text {
+    color: {{ section.settings.fallback_text_color }};
+    font-size: clamp(calc({{ section.settings.fallback_text_size }}px * 0.5), 5vw, {{ section.settings.fallback_text_size }}px);
     font-weight: 800;
     letter-spacing: 0.05em;
   }
@@ -80,14 +90,41 @@
     {
       "type": "url",
       "id": "logo_link",
-      "label": "Logo link",
-      "default": "https://screamingo.com"
+      "label": "Logo link"
     },
+    { "type": "header", "content": "Colors" },
     {
       "type": "color",
       "id": "bg_color",
       "label": "Background color",
       "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "fallback_text_color",
+      "label": "Fallback text color",
+      "default": "#ffffff"
+    },
+    { "type": "header", "content": "Text sizes" },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Logo display height (px)",
+      "min": 32,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "fallback_text_size",
+      "label": "Fallback text size (px)",
+      "min": 16,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 32
     }
   ],
   "presets": [

@@ -3,15 +3,16 @@
   Accordion-style frequently asked questions with contact CTA
 {% endcomment %}
 
+<div id="so-faq-{{ section.id }}">
 <section class="so-faq">
   <div class="so-container so-faq__wrap">
     <!-- Heading -->
     <div class="so-faq__heading so-reveal">
-      <div class="so-badge" style="background: var(--so-primary); color: #fff;">
+      <div class="so-badge">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         {{ section.settings.badge_text | default: "Got Questions?" }}
       </div>
-      <h2>{{ section.settings.heading | default: "We've Got Answers" }}</h2>
+      <h2>{{ section.settings.heading | default: "We&#39;ve Got Answers" }}</h2>
       <p>{{ section.settings.subheading | default: 'Everything you need to know about cock rings' }}</p>
     </div>
 
@@ -43,41 +44,79 @@
     {%- endif -%}
   </div>
 </section>
+</div>
 
 <style>
-  .so-faq {
+  #so-faq-{{ section.id }} .so-faq {
     padding: 3rem 0 4rem;
-    background: linear-gradient(180deg, #fff, rgba(141,4,4,0.05));
+    background: linear-gradient(180deg, {{ section.settings.section_bg_start }}, {{ section.settings.section_bg_end }});
   }
 
-  .so-faq__wrap {
+  #so-faq-{{ section.id }} .so-faq__wrap {
     max-width: 56rem;
   }
 
-  .so-faq__heading {
+  #so-faq-{{ section.id }} .so-faq__heading {
     text-align: center;
     margin-bottom: 3rem;
   }
-  .so-faq__heading .so-badge { margin-bottom: 1.5rem; }
-  .so-faq__heading h2 {
-    font-size: clamp(2rem, 5vw, 3.75rem);
+  #so-faq-{{ section.id }} .so-faq__heading .so-badge {
+    margin-bottom: 1.5rem;
+    background: {{ section.settings.badge_bg }};
+    color: {{ section.settings.badge_text_color }};
+  }
+  #so-faq-{{ section.id }} .so-faq__heading h2 {
+    font-size: clamp(calc({{ section.settings.heading_size }}px * 0.5), 5vw, {{ section.settings.heading_size }}px);
     font-weight: 800;
-    color: var(--so-foreground);
+    color: {{ section.settings.heading_color }};
     margin: 0 0 0.75rem;
     line-height: 1.1;
   }
-  .so-faq__heading p {
-    font-size: clamp(1rem, 2vw, 1.25rem);
-    color: var(--so-muted);
+  #so-faq-{{ section.id }} .so-faq__heading p {
+    font-size: {{ section.settings.body_size }}px;
+    color: {{ section.settings.body_color }};
   }
 
-  .so-faq__contact {
+  /* Accordion */
+  #so-faq-{{ section.id }} .so-accordion-item {
+    background: {{ section.settings.accordion_bg }};
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    margin-bottom: 0.75rem;
+    transition: border-color 0.3s;
+  }
+  #so-faq-{{ section.id }} .so-accordion-item:hover {
+    border-color: {{ section.settings.accordion_border_hover | color_modify: 'alpha', 0.3 }};
+  }
+  #so-faq-{{ section.id }} .so-accordion-trigger {
+    font-size: {{ section.settings.question_size }}px;
+    font-weight: 600;
+    color: {{ section.settings.trigger_color }};
+    transition: color 0.3s;
+  }
+  #so-faq-{{ section.id }} .so-accordion-trigger:hover {
+    color: {{ section.settings.trigger_hover }};
+  }
+  #so-faq-{{ section.id }} .so-accordion-content p {
+    color: {{ section.settings.answer_color }};
+    font-size: {{ section.settings.answer_size }}px;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* Contact CTA */
+  #so-faq-{{ section.id }} .so-faq__contact {
     text-align: center;
     margin-top: 3rem;
   }
-  .so-faq__contact p {
-    color: var(--so-muted);
+  #so-faq-{{ section.id }} .so-faq__contact p {
+    color: {{ section.settings.contact_text_color }};
     margin: 0 0 1rem;
+  }
+  #so-faq-{{ section.id }} .so-faq__contact .so-btn {
+    background: {{ section.settings.contact_btn_bg }};
+    color: {{ section.settings.contact_btn_text }};
+    font-size: {{ section.settings.btn_size }}px;
   }
 </style>
 
@@ -97,7 +136,7 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "We've Got Answers"
+      "default": "We&#39;ve Got Answers"
     },
     {
       "type": "text",
@@ -121,6 +160,148 @@
       "type": "url",
       "id": "contact_link",
       "label": "Contact link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_start",
+      "label": "Background gradient start",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_end",
+      "label": "Background gradient end",
+      "default": "#fef2f2"
+    },
+    {
+      "type": "color",
+      "id": "badge_bg",
+      "label": "Badge background",
+      "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body text color",
+      "default": "#6b7280"
+    },
+    {
+      "type": "color",
+      "id": "accordion_bg",
+      "label": "Accordion background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accordion_border_hover",
+      "label": "Accordion border hover color",
+      "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "trigger_color",
+      "label": "Question text color",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "trigger_hover",
+      "label": "Question hover color",
+      "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "answer_color",
+      "label": "Answer text color",
+      "default": "#6b7280"
+    },
+    {
+      "type": "color",
+      "id": "contact_text_color",
+      "label": "Contact text color",
+      "default": "#6b7280"
+    },
+    {
+      "type": "color",
+      "id": "contact_btn_bg",
+      "label": "Contact button background",
+      "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "contact_btn_text",
+      "label": "Contact button text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Text Sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 12,
+      "max": 120,
+      "step": 1,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text size",
+      "min": 12,
+      "max": 120,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "question_size",
+      "label": "Question text size",
+      "min": 12,
+      "max": 120,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "answer_size",
+      "label": "Answer text size",
+      "min": 12,
+      "max": 120,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "btn_size",
+      "label": "Button text size",
+      "min": 12,
+      "max": 120,
+      "step": 1,
+      "unit": "px",
+      "default": 16
     }
   ],
   "blocks": [
@@ -149,13 +330,13 @@
       "blocks": [
         { "type": "faq_item", "settings": { "question": "What is a cock ring and what does it do?", "answer": "A cock ring is a soft, stretchy band worn at the base of the penis. It helps maintain firmness, enhances natural shape, and can add new sensations during intimate moments. Some styles also include a small vibrator for shared stimulation." } },
         { "type": "faq_item", "settings": { "question": "Are cock rings safe to use?", "answer": "Yes – when used correctly. Cock rings from Screaming O are made from body-safe, lab-tested materials like SEBS and silicone. Always remove the ring if you feel discomfort, numbness, or pain." } },
-        { "type": "faq_item", "settings": { "question": "How do I choose the right size?", "answer": "Start with a stretchy ring if you're new. Multi-size packs like the Ring O Pro X3 make it easy to try different fits and find the one that feels snug but comfortable." } },
+        { "type": "faq_item", "settings": { "question": "How do I choose the right size?", "answer": "Start with a stretchy ring if you&#39;re new. Multi-size packs like the Ring O Pro X3 make it easy to try different fits and find the one that feels snug but comfortable." } },
         { "type": "faq_item", "settings": { "question": "How tight should a cock ring feel?", "answer": "It should feel secure but never painful. A slight squeeze is normal, but if you feel pressure, numbness, or pinching, remove it and try a larger or stretchier ring." } },
-        { "type": "faq_item", "settings": { "question": "How do I put on a cock ring correctly?", "answer": "Put it on when you're semi-firm or fully firm. Stretch the ring gently, slide it to the base, and adjust it until it feels comfortable. If it has a vibrator, position it so it touches your preferred sensitive areas." } },
+        { "type": "faq_item", "settings": { "question": "How do I put on a cock ring correctly?", "answer": "Put it on when you&#39;re semi-firm or fully firm. Stretch the ring gently, slide it to the base, and adjust it until it feels comfortable. If it has a vibrator, position it so it touches your preferred sensitive areas." } },
         { "type": "faq_item", "settings": { "question": "Should I wear it around just the shaft or the shaft and testicles?", "answer": "Both options are correct – it depends on your preference. Wearing it around the shaft only is simplest. Wearing it around both the shaft and testicles offers a different feel and requires a larger or double-ring design." } },
-        { "type": "faq_item", "settings": { "question": "When should I put it on – before or during intimacy?", "answer": "It's best to put it on before intimacy, once you're semi-firm. This helps the ring stay in place and feel comfortable throughout." } },
-        { "type": "faq_item", "settings": { "question": "What's the difference between vibrating and non-vibrating rings?", "answer": "Vibrating rings include a small motor or stimulator for hands-free added sensation. Non-vibrating rings provide a simple, snug feel without extra features. Both are great – it just depends on what you prefer." } },
-        { "type": "faq_item", "settings": { "question": "Which type is best for beginners?", "answer": "Beginners usually prefer soft, super-stretchy SEBS rings. They're easy to put on, comfortable, and budget-friendly – perfect for learning what feels best." } },
+        { "type": "faq_item", "settings": { "question": "When should I put it on – before or during intimacy?", "answer": "It&#39;s best to put it on before intimacy, once you&#39;re semi-firm. This helps the ring stay in place and feel comfortable throughout." } },
+        { "type": "faq_item", "settings": { "question": "What&#39;s the difference between vibrating and non-vibrating rings?", "answer": "Vibrating rings include a small motor or stimulator for hands-free added sensation. Non-vibrating rings provide a simple, snug feel without extra features. Both are great – it just depends on what you prefer." } },
+        { "type": "faq_item", "settings": { "question": "Which type is best for beginners?", "answer": "Beginners usually prefer soft, super-stretchy SEBS rings. They&#39;re easy to put on, comfortable, and budget-friendly – perfect for learning what feels best." } },
         { "type": "faq_item", "settings": { "question": "How do I clean and care for a cock ring?", "answer": "Wash with warm water and mild soap, let it dry fully, and store it in a clean place. For silicone rings, you can also use a toy cleaner. Avoid silicone lube with silicone rings." } }
       ]
     }

@@ -3,44 +3,50 @@
   Sticky header with optional free shipping banner
 {% endcomment %}
 
-<header class="so-header" id="so-header">
-  {%- if section.settings.show_banner -%}
-    <div class="so-header__banner">
-      <a href="{{ section.settings.banner_link }}" target="_blank" rel="noopener noreferrer">
-        {{ section.settings.banner_text }}
-      </a>
-    </div>
-  {%- endif -%}
-</header>
+{%- assign r_hdr_bg = section.settings.header_bg | color_extract: 'red' -%}
+{%- assign g_hdr_bg = section.settings.header_bg | color_extract: 'green' -%}
+{%- assign b_hdr_bg = section.settings.header_bg | color_extract: 'blue' -%}
+{%- assign r_border = section.settings.header_border | color_extract: 'red' -%}
+{%- assign g_border = section.settings.header_border | color_extract: 'green' -%}
+{%- assign b_border = section.settings.header_border | color_extract: 'blue' -%}
+
+<div id="so-header-bar-{{ section.id }}">
+  <header class="so-header" id="so-header">
+    {%- if section.settings.show_banner -%}
+      <div class="so-header__banner">
+        <a href="{{ section.settings.banner_link }}" target="_blank" rel="noopener noreferrer">
+          {{ section.settings.banner_text }}
+        </a>
+      </div>
+    {%- endif -%}
+  </header>
+</div>
 
 <style>
-  .so-header {
+  #so-header-bar-{{ section.id }} .so-header {
     position: sticky;
     top: 0;
     z-index: 50;
     width: 100%;
-    background: rgba(255,255,255,0.98);
+    background: rgba({{ r_hdr_bg }}, {{ g_hdr_bg }}, {{ b_hdr_bg }}, 0.98);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 2px solid rgba(141,4,4,0.1);
+    border-bottom: 2px solid rgba({{ r_border }}, {{ g_border }}, {{ b_border }}, 0.1);
     box-shadow: 0 4px 15px rgba(0,0,0,0.08);
   }
-  .so-header__banner {
-    background: {{ section.settings.banner_bg_color }};
+  #so-header-bar-{{ section.id }} .so-header__banner {
+    background: {{ section.settings.banner_bg }};
     text-align: center;
     padding: 0.5rem 1rem;
   }
-  .so-header__banner a {
-    color: #fff;
+  #so-header-bar-{{ section.id }} .so-header__banner a {
+    color: {{ section.settings.banner_text_color }};
     text-decoration: none;
-    font-size: 0.875rem;
+    font-size: clamp(calc({{ section.settings.banner_text_size }}px * 0.5), 5vw, {{ section.settings.banner_text_size }}px);
     font-weight: 600;
   }
-  .so-header__banner a:hover {
+  #so-header-bar-{{ section.id }} .so-header__banner a:hover {
     text-decoration: underline;
-  }
-  @media (min-width: 768px) {
-    .so-header__banner a { font-size: 1rem; }
   }
 </style>
 
@@ -67,11 +73,47 @@
       "id": "banner_link",
       "label": "Banner link"
     },
+    { "type": "header", "content": "Colors" },
     {
       "type": "color",
-      "id": "banner_bg_color",
-      "label": "Banner background color",
+      "id": "header_bg",
+      "label": "Header background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "header_border",
+      "label": "Header border color",
       "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "banner_bg",
+      "label": "Banner background",
+      "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "banner_text_color",
+      "label": "Banner text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading color",
+      "default": "#1a1a2e"
+    },
+    { "type": "header", "content": "Text sizes" },
+    {
+      "type": "range",
+      "id": "banner_text_size",
+      "label": "Banner text size (px)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
     }
   ],
   "presets": [

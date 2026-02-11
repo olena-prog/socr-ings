@@ -3,6 +3,7 @@
   3-step guide with numbered cards + pro tips box
 {% endcomment %}
 
+<div id="so-howto-{{ section.id }}">
 <section class="so-howto">
   <div class="so-container so-howto__wrap">
     <!-- Heading -->
@@ -50,116 +51,108 @@
     {%- endif -%}
   </div>
 </section>
+</div>
 
 <style>
-  .so-howto {
+  #so-howto-{{ section.id }} .so-howto {
     padding: 4rem 0 6rem;
-    background: rgba(254,242,242,0.6);
+    background: {{ section.settings.section_bg }};
   }
 
-  .so-howto__heading {
+  #so-howto-{{ section.id }} .so-howto__heading {
     text-align: center;
     margin-bottom: 3rem;
   }
-  .so-howto__heading h2 {
-    font-size: clamp(2rem, 5vw, 3.75rem);
+  #so-howto-{{ section.id }} .so-howto__heading h2 {
+    font-size: clamp(calc({{ section.settings.heading_size }}px * 0.5), 5vw, {{ section.settings.heading_size }}px);
     font-weight: 800;
-    color: var(--so-foreground);
+    color: {{ section.settings.heading_color }};
     margin: 0;
   }
 
-  .so-howto__steps {
+  #so-howto-{{ section.id }} .so-howto__steps {
     max-width: 56rem;
     margin: 0 auto 3rem;
     display: flex;
     flex-direction: column;
     gap: 2rem;
   }
-  .so-howto__step {
+  #so-howto-{{ section.id }} .so-howto__step {
     display: flex;
     gap: 1.5rem;
     align-items: flex-start;
-    background: #fff;
+    background: {{ section.settings.step_bg }};
     border-radius: 0.75rem;
     padding: 1.5rem 2rem;
     box-shadow: 0 2px 8px rgba(0,0,0,0.04);
   }
-  .so-howto__step-number {
+  #so-howto-{{ section.id }} .so-howto__step-number {
     flex-shrink: 0;
     width: 3rem;
     height: 3rem;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--so-primary), var(--so-primary-glow));
+    background: linear-gradient(135deg, {{ section.settings.step_number_bg_start }}, {{ section.settings.step_number_bg_end }});
     display: flex;
     align-items: center;
     justify-content: center;
   }
   @media (min-width: 1024px) {
-    .so-howto__step-number { width: 4rem; height: 4rem; }
+    #so-howto-{{ section.id }} .so-howto__step-number { width: 4rem; height: 4rem; }
   }
-  .so-howto__step-number span {
-    color: #fff;
+  #so-howto-{{ section.id }} .so-howto__step-number span {
+    color: {{ section.settings.step_number_color }};
     font-weight: 700;
     font-size: 1.25rem;
   }
   @media (min-width: 1024px) {
-    .so-howto__step-number span { font-size: 1.5rem; }
+    #so-howto-{{ section.id }} .so-howto__step-number span { font-size: 1.5rem; }
   }
-  .so-howto__step-content { flex: 1; }
-  .so-howto__step-content h3 {
-    font-size: 1.25rem;
+  #so-howto-{{ section.id }} .so-howto__step-content { flex: 1; }
+  #so-howto-{{ section.id }} .so-howto__step-content h3 {
+    font-size: clamp(calc({{ section.settings.step_heading_size }}px * 0.5), 5vw, {{ section.settings.step_heading_size }}px);
     font-weight: 700;
-    color: var(--so-foreground);
+    color: {{ section.settings.step_heading_color }};
     margin: 0 0 0.5rem;
   }
-  @media (min-width: 1024px) {
-    .so-howto__step-content h3 { font-size: 1.5rem; }
-  }
-  .so-howto__step-content p {
-    font-size: 1rem;
-    color: var(--so-muted);
+  #so-howto-{{ section.id }} .so-howto__step-content p {
+    font-size: {{ section.settings.step_body_size }}px;
+    color: {{ section.settings.step_body_color }};
     line-height: 1.6;
     margin: 0;
   }
-  @media (min-width: 1024px) {
-    .so-howto__step-content p { font-size: 1.125rem; }
-  }
 
   /* Tips */
-  .so-howto__tips {
+  #so-howto-{{ section.id }} .so-howto__tips {
     max-width: 56rem;
     margin: 0 auto;
-    background: rgba(141,4,4,0.1);
+    background: {{ section.settings.tips_bg | color_modify: 'alpha', 0.1 }};
     border-radius: 0.75rem;
     padding: 1.5rem 2rem;
-    border: 1px solid rgba(141,4,4,0.2);
+    border: 1px solid {{ section.settings.tips_border | color_modify: 'alpha', 0.2 }};
   }
-  .so-howto__tips-header {
+  #so-howto-{{ section.id }} .so-howto__tips-header {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     margin-bottom: 1rem;
   }
-  .so-howto__tips-icon {
+  #so-howto-{{ section.id }} .so-howto__tips-icon {
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    background: rgba(141,4,4,0.2);
+    background: {{ section.settings.tips_icon_color | color_modify: 'alpha', 0.2 }};
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--so-primary);
+    color: {{ section.settings.tips_icon_color }};
   }
-  .so-howto__tips-header h3 {
-    font-size: 1.25rem;
+  #so-howto-{{ section.id }} .so-howto__tips-header h3 {
+    font-size: clamp(calc({{ section.settings.step_heading_size }}px * 0.5), 5vw, {{ section.settings.step_heading_size }}px);
     font-weight: 700;
-    color: var(--so-foreground);
+    color: {{ section.settings.tips_heading_color }};
     margin: 0;
   }
-  @media (min-width: 1024px) {
-    .so-howto__tips-header h3 { font-size: 1.5rem; }
-  }
-  .so-howto__tips-list {
+  #so-howto-{{ section.id }} .so-howto__tips-list {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -167,21 +160,18 @@
     flex-direction: column;
     gap: 0.75rem;
   }
-  .so-howto__tips-list li {
+  #so-howto-{{ section.id }} .so-howto__tips-list li {
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
-    font-size: 1rem;
-    color: rgba(26,26,46,0.8);
+    font-size: {{ section.settings.body_size }}px;
+    color: {{ section.settings.tips_body_color | color_modify: 'alpha', 0.8 }};
   }
-  @media (min-width: 1024px) {
-    .so-howto__tips-list li { font-size: 1.125rem; }
-  }
-  .so-howto__tips-bullet {
+  #so-howto-{{ section.id }} .so-howto__tips-bullet {
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
-    background: var(--so-primary);
+    background: {{ section.settings.bullet_color }};
     flex-shrink: 0;
     margin-top: 0.5rem;
   }
@@ -210,6 +200,144 @@
       "id": "tips_title",
       "label": "Tips title",
       "default": "Pro Tips:"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "#fef2f2"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body text color",
+      "default": "#6b7280"
+    },
+    {
+      "type": "color",
+      "id": "step_bg",
+      "label": "Step card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "step_number_bg_start",
+      "label": "Step number gradient start",
+      "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "step_number_bg_end",
+      "label": "Step number gradient end",
+      "default": "#a51b1b"
+    },
+    {
+      "type": "color",
+      "id": "step_number_color",
+      "label": "Step number text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "step_heading_color",
+      "label": "Step heading color",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "step_body_color",
+      "label": "Step body color",
+      "default": "#6b7280"
+    },
+    {
+      "type": "color",
+      "id": "tips_bg",
+      "label": "Tips background color",
+      "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "tips_border",
+      "label": "Tips border color",
+      "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "tips_icon_color",
+      "label": "Tips icon color",
+      "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "tips_heading_color",
+      "label": "Tips heading color",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "tips_body_color",
+      "label": "Tips body color",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "bullet_color",
+      "label": "Bullet color",
+      "default": "#8d0404"
+    },
+    {
+      "type": "header",
+      "content": "Text Sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 12,
+      "max": 120,
+      "step": 1,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text size",
+      "min": 12,
+      "max": 120,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "step_heading_size",
+      "label": "Step heading size",
+      "min": 12,
+      "max": 120,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "step_body_size",
+      "label": "Step body text size",
+      "min": 12,
+      "max": 120,
+      "step": 1,
+      "unit": "px",
+      "default": 18
     }
   ],
   "blocks": [
@@ -258,7 +386,7 @@
         { "type": "step", "settings": { "number": "2", "title": "PUT IT ON", "description": "Stretch the ring, place at the base, and adjust as needed. Double-ring options and mix-and-match styles offer multiple ways to wear for a personalized fit." } },
         { "type": "step", "settings": { "number": "3", "title": "ENJOY", "description": "Experience enhanced firmness, longer performance, and intense sensations" } },
         { "type": "tip", "settings": { "text": "Use water-based lube for easier application" } },
-        { "type": "tip", "settings": { "text": "Start with larger sizes if you're new" } },
+        { "type": "tip", "settings": { "text": "Start with larger sizes if you&#39;re new" } },
         { "type": "tip", "settings": { "text": "Wear for recommended time only" } },
         { "type": "tip", "settings": { "text": "Remove if any discomfort occurs" } }
       ]

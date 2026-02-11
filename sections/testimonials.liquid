@@ -3,6 +3,7 @@
   Scrollable review cards on dark gradient background with stats
 {% endcomment %}
 
+<div id="so-testimonials-{{ section.id }}">
 <section class="so-testimonials">
   <div class="so-testimonials__glow so-testimonials__glow--tl"></div>
   <div class="so-testimonials__glow so-testimonials__glow--br"></div>
@@ -41,11 +42,11 @@
             <div class="so-testimonials__card so-hover-lift" {{ block.shopify_attributes }}>
               <div class="so-testimonials__card-top">
                 <span class="so-testimonials__card-icon">{{ block.settings.icon }}</span>
-                <svg class="so-testimonials__card-quote" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" opacity="0.4" style="color: var(--so-accent-yellow);"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                <svg class="so-testimonials__card-quote" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" opacity="0.4"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
               </div>
               <div class="so-stars so-testimonials__card-stars">
                 {% for i in (1..5) %}
-                  <svg viewBox="0 0 24 24" style="width: 0.875rem; height: 0.875rem;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 {% endfor %}
               </div>
               <p class="so-testimonials__card-text">"{{ block.settings.text }}"</p>
@@ -76,44 +77,45 @@
     {%- endif -%}
   </div>
 </section>
+</div>
 
 <style>
-  .so-testimonials {
+  #so-testimonials-{{ section.id }} .so-testimonials {
     padding: 2.5rem 0 3rem;
     background: linear-gradient(135deg, #450a0a, #7f1d1d, #4c0519);
     position: relative;
     overflow: hidden;
   }
-  .so-testimonials__glow {
+  #so-testimonials-{{ section.id }} .so-testimonials__glow {
     position: absolute;
     border-radius: 50%;
     filter: blur(60px);
     pointer-events: none;
   }
-  .so-testimonials__glow--tl { top: 5rem; left: 2.5rem; width: 12rem; height: 12rem; background: rgba(239,68,68,0.15); }
-  .so-testimonials__glow--br { bottom: 5rem; right: 2.5rem; width: 16rem; height: 16rem; background: rgba(249,115,22,0.1); }
+  #so-testimonials-{{ section.id }} .so-testimonials__glow--tl { top: 5rem; left: 2.5rem; width: 12rem; height: 12rem; background: rgba(239,68,68,0.15); }
+  #so-testimonials-{{ section.id }} .so-testimonials__glow--br { bottom: 5rem; right: 2.5rem; width: 16rem; height: 16rem; background: rgba(249,115,22,0.1); }
 
-  .so-testimonials__wrap { position: relative; z-index: 10; }
+  #so-testimonials-{{ section.id }} .so-testimonials__wrap { position: relative; z-index: 10; }
 
-  .so-testimonials__heading {
+  #so-testimonials-{{ section.id }} .so-testimonials__heading {
     text-align: center;
     margin-bottom: 2rem;
   }
-  .so-testimonials__heading h2 {
-    font-size: clamp(2rem, 4vw, 3rem);
+  #so-testimonials-{{ section.id }} .so-testimonials__heading h2 {
+    font-size: clamp(calc({{ section.settings.heading_size }}px * 0.5), 5vw, {{ section.settings.heading_size }}px);
     font-weight: 800;
     color: #fff;
     margin: 0 0 0.75rem;
     line-height: 1.1;
   }
-  .so-testimonials__heading p {
-    font-size: clamp(0.875rem, 2vw, 1.125rem);
+  #so-testimonials-{{ section.id }} .so-testimonials__heading p {
+    font-size: clamp(calc({{ section.settings.subheading_size }}px * 0.5), 2vw, {{ section.settings.subheading_size }}px);
     color: rgba(255,255,255,0.8);
     max-width: 40rem;
     margin: 0 auto 1rem;
   }
 
-  .so-testimonials__stats {
+  #so-testimonials-{{ section.id }} .so-testimonials__stats {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -121,9 +123,9 @@
     justify-content: center;
   }
   @media (min-width: 640px) {
-    .so-testimonials__stats { flex-direction: row; gap: 1rem; }
+    #so-testimonials-{{ section.id }} .so-testimonials__stats { flex-direction: row; gap: 1rem; }
   }
-  .so-testimonials__stat {
+  #so-testimonials-{{ section.id }} .so-testimonials__stat {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
@@ -137,24 +139,24 @@
     justify-content: center;
   }
   @media (min-width: 640px) {
-    .so-testimonials__stat { width: auto; }
+    #so-testimonials-{{ section.id }} .so-testimonials__stat { width: auto; }
   }
-  .so-testimonials__stat-value {
+  #so-testimonials-{{ section.id }} .so-testimonials__stat-value {
     color: #fff;
     font-weight: 700;
     font-size: 0.875rem;
   }
-  .so-testimonials__stat-label {
+  #so-testimonials-{{ section.id }} .so-testimonials__stat-label {
     color: rgba(255,255,255,0.7);
     font-size: 0.75rem;
   }
-  .so-testimonials__stat .so-stars svg {
+  #so-testimonials-{{ section.id }} .so-testimonials__stat .so-stars svg {
     width: 0.875rem;
     height: 0.875rem;
   }
 
   /* Cards */
-  .so-testimonials__card {
+  #so-testimonials-{{ section.id }} .so-testimonials__card {
     background: rgba(255,255,255,0.05);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -168,7 +170,7 @@
     position: relative;
     overflow: hidden;
   }
-  .so-testimonials__card::before {
+  #so-testimonials-{{ section.id }} .so-testimonials__card::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -176,8 +178,8 @@
     opacity: 0;
     transition: opacity 0.3s;
   }
-  .so-testimonials__card:hover::before { opacity: 1; }
-  .so-testimonials__card-top {
+  #so-testimonials-{{ section.id }} .so-testimonials__card:hover::before { opacity: 1; }
+  #so-testimonials-{{ section.id }} .so-testimonials__card-top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -185,13 +187,20 @@
     position: relative;
     z-index: 2;
   }
-  .so-testimonials__card-icon { font-size: 1.5rem; }
-  .so-testimonials__card-stars {
+  #so-testimonials-{{ section.id }} .so-testimonials__card-icon { font-size: 1.5rem; }
+  #so-testimonials-{{ section.id }} .so-testimonials__card-quote {
+    color: {{ section.settings.color_accent }};
+  }
+  #so-testimonials-{{ section.id }} .so-testimonials__card-stars {
     margin-bottom: 0.75rem;
     position: relative;
     z-index: 2;
   }
-  .so-testimonials__card-text {
+  #so-testimonials-{{ section.id }} .so-testimonials__card-stars svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  #so-testimonials-{{ section.id }} .so-testimonials__card-text {
     font-size: 0.875rem;
     color: rgba(255,255,255,0.9);
     line-height: 1.6;
@@ -200,40 +209,40 @@
     position: relative;
     z-index: 2;
   }
-  .so-testimonials__card-footer {
+  #so-testimonials-{{ section.id }} .so-testimonials__card-footer {
     padding-top: 0.75rem;
     border-top: 1px solid rgba(255,255,255,0.1);
     position: relative;
     z-index: 2;
   }
-  .so-testimonials__card-name {
+  #so-testimonials-{{ section.id }} .so-testimonials__card-name {
     font-weight: 700;
     color: #fff;
     font-size: 0.875rem;
     margin: 0;
   }
-  .so-testimonials__card-verified {
+  #so-testimonials-{{ section.id }} .so-testimonials__card-verified {
     font-size: 0.75rem;
-    color: var(--so-accent-yellow);
+    color: {{ section.settings.color_accent }};
     margin: 0.25rem 0 0;
   }
-  .so-testimonials__card-product {
+  #so-testimonials-{{ section.id }} .so-testimonials__card-product {
     font-size: 0.75rem;
     color: rgba(255,255,255,0.5);
     margin: 0.25rem 0 0;
   }
 
-  .so-testimonials__swipe-hint {
+  #so-testimonials-{{ section.id }} .so-testimonials__swipe-hint {
     text-align: center;
     margin-top: 1.5rem;
     color: rgba(255,255,255,0.5);
     font-size: 0.75rem;
   }
   @media (min-width: 1024px) {
-    .so-testimonials__swipe-hint { display: none; }
+    #so-testimonials-{{ section.id }} .so-testimonials__swipe-hint { display: none; }
   }
 
-  .so-testimonials__cta {
+  #so-testimonials-{{ section.id }} .so-testimonials__cta {
     text-align: center;
     margin-top: 2rem;
   }
@@ -285,6 +294,40 @@
       "type": "url",
       "id": "cta_link",
       "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Accent color",
+      "default": "#ffb700"
+    },
+    {
+      "type": "header",
+      "content": "Text sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (px)",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Subheading size (px)",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 18
     }
   ],
   "blocks": [

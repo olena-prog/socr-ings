@@ -3,22 +3,23 @@
   "Private Shipping & Billing" — 2-column card layout on dark background
 {% endcomment %}
 
+<div id="so-privacy-shipping-{{ section.id }}">
 <section class="so-privacy">
   <div class="so-privacy__overlay"></div>
 
   <div class="so-container so-privacy__wrap">
     <div class="so-privacy__heading so-reveal">
-      <h2>{{ section.settings.heading | default: 'Private Shipping & Billing' }}</h2>
+      <h2>{{ section.settings.heading | default: 'Private Shipping &amp; Billing' }}</h2>
     </div>
 
     <div class="so-privacy__grid so-reveal" data-delay="200">
       {%- for block in section.blocks -%}
         {%- if block.type == 'card' -%}
-          <div class="so-privacy__card" style="--card-accent: {{ block.settings.accent_color | default: '#8d0404' }};" {{ block.shopify_attributes }}>
+          <div id="block-{{ block.id }}" class="so-privacy__card" {{ block.shopify_attributes }}>
             <div class="so-privacy__card-overlay"></div>
             <div class="so-privacy__card-inner">
               <div class="so-privacy__card-header">
-                <div class="so-privacy__card-icon" style="background: linear-gradient(135deg, {{ block.settings.accent_color | default: '#8d0404' }}, {{ block.settings.accent_color_end | default: '#a51b1b' }});">
+                <div class="so-privacy__card-icon">
                   {%- case block.settings.icon -%}
                     {%- when 'package' -%}
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
@@ -36,80 +37,76 @@
     </div>
   </div>
 </section>
+</div>
 
 <style>
-  .so-privacy {
+  #so-privacy-shipping-{{ section.id }} .so-privacy {
     padding: 3rem 1rem 4rem;
     background: #0f172a;
     position: relative;
     overflow: hidden;
   }
-  .so-privacy__overlay {
+  #so-privacy-shipping-{{ section.id }} .so-privacy__overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(135deg, rgba(141,4,4,0.05), transparent, rgba(34,197,94,0.05));
     pointer-events: none;
   }
 
-  .so-privacy__wrap {
+  #so-privacy-shipping-{{ section.id }} .so-privacy__wrap {
     position: relative;
     z-index: 10;
     max-width: 70rem;
   }
 
-  .so-privacy__heading {
+  #so-privacy-shipping-{{ section.id }} .so-privacy__heading {
     text-align: center;
     margin-bottom: 2.5rem;
   }
-  .so-privacy__heading h2 {
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  #so-privacy-shipping-{{ section.id }} .so-privacy__heading h2 {
+    font-size: clamp(calc({{ section.settings.heading_size }}px * 0.5), 5vw, {{ section.settings.heading_size }}px);
     font-weight: 800;
-    color: #fff;
+    color: {{ section.settings.color_heading }};
     margin: 0;
   }
 
-  .so-privacy__grid {
+  #so-privacy-shipping-{{ section.id }} .so-privacy__grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
   @media (min-width: 768px) {
-    .so-privacy__grid { grid-template-columns: repeat(2, 1fr); }
+    #so-privacy-shipping-{{ section.id }} .so-privacy__grid { grid-template-columns: repeat(2, 1fr); }
   }
 
-  .so-privacy__card {
+  #so-privacy-shipping-{{ section.id }} .so-privacy__card {
     position: relative;
     padding: 1.5rem;
     background: rgba(15,23,42,0.8);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 2px solid color-mix(in srgb, var(--card-accent) 30%, transparent);
+    border: 2px solid transparent;
     border-radius: 1rem;
     transition: border-color 0.3s, box-shadow 0.3s;
     overflow: hidden;
   }
-  .so-privacy__card:hover {
-    border-color: color-mix(in srgb, var(--card-accent) 60%, transparent);
-    box-shadow: 0 8px 25px color-mix(in srgb, var(--card-accent) 20%, transparent);
-  }
-  .so-privacy__card-overlay {
+  #so-privacy-shipping-{{ section.id }} .so-privacy__card-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--card-accent) 5%, transparent), transparent);
     opacity: 0;
     transition: opacity 0.3s;
   }
-  .so-privacy__card:hover .so-privacy__card-overlay { opacity: 1; }
+  #so-privacy-shipping-{{ section.id }} .so-privacy__card:hover .so-privacy__card-overlay { opacity: 1; }
 
-  .so-privacy__card-inner { position: relative; z-index: 2; }
+  #so-privacy-shipping-{{ section.id }} .so-privacy__card-inner { position: relative; z-index: 2; }
 
-  .so-privacy__card-header {
+  #so-privacy-shipping-{{ section.id }} .so-privacy__card-header {
     display: flex;
     align-items: center;
     gap: 1rem;
     margin-bottom: 1rem;
   }
-  .so-privacy__card-icon {
+  #so-privacy-shipping-{{ section.id }} .so-privacy__card-icon {
     width: 3rem;
     height: 3rem;
     flex-shrink: 0;
@@ -121,21 +118,40 @@
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
     transition: transform 0.3s;
   }
-  .so-privacy__card:hover .so-privacy__card-icon {
+  #so-privacy-shipping-{{ section.id }} .so-privacy__card:hover .so-privacy__card-icon {
     transform: scale(1.1);
   }
-  .so-privacy__card-header h3 {
-    font-size: 1.25rem;
+  #so-privacy-shipping-{{ section.id }} .so-privacy__card-header h3 {
+    font-size: clamp(calc({{ section.settings.card_title_size }}px * 0.5), 2.5vw, {{ section.settings.card_title_size }}px);
     font-weight: 700;
-    color: #fff;
+    color: {{ section.settings.color_heading }};
     margin: 0;
   }
-  .so-privacy__card-inner p {
-    font-size: 0.875rem;
-    color: #cbd5e1;
+  #so-privacy-shipping-{{ section.id }} .so-privacy__card-inner p {
+    font-size: clamp(calc({{ section.settings.card_text_size }}px * 0.5), 2vw, {{ section.settings.card_text_size }}px);
+    color: {{ section.settings.color_text }};
     line-height: 1.6;
     margin: 0;
   }
+
+  /* Per-block accent styles */
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'card' -%}
+      #so-privacy-shipping-{{ section.id }} #block-{{ block.id }} {
+        border-color: {{ block.settings.accent_color }}4d;
+      }
+      #so-privacy-shipping-{{ section.id }} #block-{{ block.id }}:hover {
+        border-color: {{ block.settings.accent_color }}99;
+        box-shadow: 0 8px 25px {{ block.settings.accent_color }}33;
+      }
+      #so-privacy-shipping-{{ section.id }} #block-{{ block.id }} .so-privacy__card-overlay {
+        background: linear-gradient(135deg, {{ block.settings.accent_color }}0d, transparent);
+      }
+      #so-privacy-shipping-{{ section.id }} #block-{{ block.id }} .so-privacy__card-icon {
+        background: linear-gradient(135deg, {{ block.settings.accent_color }}, {{ block.settings.accent_color_end }});
+      }
+    {%- endif -%}
+  {%- endfor -%}
 </style>
 
 {% schema %}
@@ -149,6 +165,56 @@
       "id": "heading",
       "label": "Heading",
       "default": "Private Shipping & Billing"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Card text color",
+      "default": "#cbd5e1"
+    },
+    {
+      "type": "header",
+      "content": "Text sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (px)",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "label": "Card title size (px)",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_text_size",
+      "label": "Card text size (px)",
+      "min": 10,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 14
     }
   ],
   "blocks": [

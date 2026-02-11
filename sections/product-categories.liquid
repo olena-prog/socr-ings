@@ -3,63 +3,78 @@
   Three category cards with images, descriptions, and shop buttons
 {% endcomment %}
 
-<section class="so-categories">
-  <div class="so-categories__watermark">SCREAMING O</div>
+<div id="so-categories-{{ section.id }}">
+  <section class="so-categories">
+    <div class="so-categories__watermark">SCREAMING O</div>
 
-  <div class="so-container">
-    <!-- Heading -->
-    <div class="so-categories__heading so-reveal">
-      <span class="so-badge" style="background: linear-gradient(135deg, var(--so-primary), var(--so-primary-glow)); color: #fff;">
-        {{ section.settings.badge_text | default: 'CHOOSE YOUR TYPE' }}
-      </span>
-      <h2>{{ section.settings.heading | default: 'Find Your Perfect Ring' }}</h2>
-      <p>{{ section.settings.subheading | default: "Whether you want vibration, simplicity, or something rechargeable, we've got your O" }}</p>
-    </div>
+    <div class="so-container">
+      <!-- Heading -->
+      <div class="so-categories__heading so-reveal">
+        <span class="so-badge">
+          {{ section.settings.badge_text | default: 'CHOOSE YOUR TYPE' }}
+        </span>
+        <h2>{{ section.settings.heading | default: 'Find Your Perfect Ring' }}</h2>
+        <p>{{ section.settings.subheading | default: 'Whether you want vibration, simplicity, or something rechargeable, we&#39;ve got your O' }}</p>
+      </div>
 
-    <!-- Grid -->
-    <div class="so-categories__grid">
+      <!-- Per-block styles -->
       {%- for block in section.blocks -%}
         {%- if block.type == 'category' -%}
-          <div class="so-categories__card so-card so-hover-lift so-reveal" data-delay="{{ forloop.index | times: 100 }}" {{ block.shopify_attributes }}>
-            <div class="so-categories__card-visual" style="background: {{ block.settings.bg_gradient | default: 'linear-gradient(135deg, #f3e8ff, #fce7f3)' }};">
-              {%- if block.settings.badge != blank -%}
-                <span class="so-categories__card-badge">{{ block.settings.badge }}</span>
-              {%- endif -%}
-              <div class="so-categories__card-icon-wrap">
-                {%- if block.settings.image != blank -%}
-                  <img
-                    src="{{ block.settings.image | image_url: width: 512 }}"
-                    alt="{{ block.settings.title }}"
-                    loading="lazy"
-                    class="so-categories__card-icon-img"
-                  />
-                {%- else -%}
-                  <span class="so-categories__card-icon-placeholder">💍</span>
-                {%- endif -%}
-              </div>
-            </div>
-            <div class="so-categories__card-body">
-              <h3>{{ block.settings.title }}</h3>
-              <p>{{ block.settings.description }}</p>
-              <a href="{{ block.settings.link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--primary">
-                Shop Now →
-              </a>
-            </div>
-          </div>
+          <style>
+            #so-categories-{{ section.id }} #block-{{ block.id }} {
+              background: linear-gradient(135deg, {{ block.settings.bg_color_start | default: '#f3e8ff' }}, {{ block.settings.bg_color_end | default: '#fce7f3' }});
+            }
+          </style>
         {%- endif -%}
       {%- endfor -%}
+
+      <!-- Grid -->
+      <div class="so-categories__grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'category' -%}
+            <div class="so-categories__card so-card so-hover-lift so-reveal" data-delay="{{ forloop.index | times: 100 }}" {{ block.shopify_attributes }}>
+              <div class="so-categories__card-visual" id="block-{{ block.id }}">
+                {%- if block.settings.badge != blank -%}
+                  <span class="so-categories__card-badge">{{ block.settings.badge }}</span>
+                {%- endif -%}
+                <div class="so-categories__card-icon-wrap">
+                  {%- if block.settings.image != blank -%}
+                    <img
+                      src="{{ block.settings.image | image_url: width: 512 }}"
+                      alt="{{ block.settings.title }}"
+                      loading="lazy"
+                      width="{{ block.settings.image.width }}"
+                      height="{{ block.settings.image.height }}"
+                      class="so-categories__card-icon-img"
+                    />
+                  {%- else -%}
+                    <span class="so-categories__card-icon-placeholder">💍</span>
+                  {%- endif -%}
+                </div>
+              </div>
+              <div class="so-categories__card-body">
+                <h3>{{ block.settings.title }}</h3>
+                <p>{{ block.settings.description }}</p>
+                <a href="{{ block.settings.link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--primary">
+                  Shop Now →
+                </a>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <style>
-  .so-categories {
+  #so-categories-{{ section.id }} .so-categories {
     padding: 4rem 0 5rem;
-    background: #fff;
+    background: {{ section.settings.color_bg }};
     position: relative;
     overflow: hidden;
   }
-  .so-categories__watermark {
+  #so-categories-{{ section.id }} .so-categories__watermark {
     position: absolute;
     top: 5rem;
     left: 50%;
@@ -71,27 +86,31 @@
     white-space: nowrap;
   }
 
-  .so-categories__heading {
+  #so-categories-{{ section.id }} .so-categories__heading {
     text-align: center;
     margin-bottom: 3rem;
     position: relative;
     z-index: 5;
   }
-  .so-categories__heading .so-badge { margin-bottom: 1.5rem; }
-  .so-categories__heading h2 {
-    font-size: clamp(2rem, 5vw, 4rem);
+  #so-categories-{{ section.id }} .so-categories__heading .so-badge {
+    background: linear-gradient(135deg, {{ section.settings.color_primary }}, {{ section.settings.color_primary_glow }});
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+  #so-categories-{{ section.id }} .so-categories__heading h2 {
+    font-size: clamp(calc({{ section.settings.heading_size }}px * 0.5), 5vw, {{ section.settings.heading_size }}px);
     font-weight: 800;
-    color: var(--so-foreground);
+    color: {{ section.settings.color_heading }};
     margin: 0 0 1rem;
   }
-  .so-categories__heading p {
-    font-size: clamp(1rem, 2vw, 1.5rem);
-    color: var(--so-muted);
+  #so-categories-{{ section.id }} .so-categories__heading p {
+    font-size: clamp(calc({{ section.settings.subheading_size }}px * 0.5), 2.5vw, {{ section.settings.subheading_size }}px);
+    color: {{ section.settings.color_text }};
     max-width: 40rem;
     margin: 0 auto;
   }
 
-  .so-categories__grid {
+  #so-categories-{{ section.id }} .so-categories__grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -101,20 +120,20 @@
     z-index: 5;
   }
   @media (min-width: 768px) {
-    .so-categories__grid { grid-template-columns: repeat(2, 1fr); }
-    .so-categories__grid > :nth-child(3) {
+    #so-categories-{{ section.id }} .so-categories__grid { grid-template-columns: repeat(2, 1fr); }
+    #so-categories-{{ section.id }} .so-categories__grid > :nth-child(3) {
       grid-column: 1 / -1;
       max-width: 28rem;
       margin: 0 auto;
     }
   }
 
-  .so-categories__card {
+  #so-categories-{{ section.id }} .so-categories__card {
     border: 2px solid rgba(141,4,4,0.1);
-    border-radius: var(--so-radius);
+    border-radius: 1.5rem;
     cursor: pointer;
   }
-  .so-categories__card-visual {
+  #so-categories-{{ section.id }} .so-categories__card-visual {
     height: 16rem;
     position: relative;
     overflow: hidden;
@@ -123,14 +142,14 @@
     justify-content: center;
   }
   @media (min-width: 768px) {
-    .so-categories__card-visual { height: 18rem; }
+    #so-categories-{{ section.id }} .so-categories__card-visual { height: 18rem; }
   }
-  .so-categories__card-badge {
+  #so-categories-{{ section.id }} .so-categories__card-badge {
     position: absolute;
     top: 1rem;
     right: 1rem;
     background: #fff;
-    color: var(--so-primary);
+    color: {{ section.settings.color_primary }};
     padding: 0.375rem 0.75rem;
     border-radius: 9999px;
     font-size: 0.6875rem;
@@ -138,7 +157,7 @@
     box-shadow: 0 4px 10px rgba(0,0,0,0.08);
     z-index: 5;
   }
-  .so-categories__card-icon-wrap {
+  #so-categories-{{ section.id }} .so-categories__card-icon-wrap {
     width: 14rem;
     height: 14rem;
     display: flex;
@@ -149,40 +168,37 @@
     transition: transform 0.3s;
   }
   @media (min-width: 768px) {
-    .so-categories__card-icon-wrap { width: 16rem; height: 16rem; }
+    #so-categories-{{ section.id }} .so-categories__card-icon-wrap { width: 16rem; height: 16rem; }
   }
-  .so-categories__card:hover .so-categories__card-icon-wrap {
+  #so-categories-{{ section.id }} .so-categories__card:hover .so-categories__card-icon-wrap {
     transform: scale(1.1) rotate(6deg);
   }
-  .so-categories__card-icon-img {
+  #so-categories-{{ section.id }} .so-categories__card-icon-img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
   }
-  .so-categories__card-icon-placeholder { font-size: 4rem; }
+  #so-categories-{{ section.id }} .so-categories__card-icon-placeholder { font-size: 4rem; }
 
-  .so-categories__card-body {
+  #so-categories-{{ section.id }} .so-categories__card-body {
     padding: 1.25rem 1.5rem 1.5rem;
     text-align: center;
   }
-  .so-categories__card-body h3 {
-    font-size: 1.25rem;
+  #so-categories-{{ section.id }} .so-categories__card-body h3 {
+    font-size: clamp(calc({{ section.settings.body_size }}px * 0.5), 3vw, {{ section.settings.body_size }}px);
     font-weight: 800;
     margin: 0 0 0.5rem;
-    color: var(--so-foreground);
+    color: {{ section.settings.color_heading }};
   }
-  @media (min-width: 768px) {
-    .so-categories__card-body h3 { font-size: 1.5rem; }
-  }
-  .so-categories__card-body p {
-    color: var(--so-muted);
+  #so-categories-{{ section.id }} .so-categories__card-body p {
+    color: {{ section.settings.color_text }};
     font-size: 1rem;
     margin: 0 0 1rem;
     line-height: 1.6;
   }
   @media (min-width: 768px) {
-    .so-categories__card-body p { font-size: 1.125rem; }
+    #so-categories-{{ section.id }} .so-categories__card-body p { font-size: 1.125rem; }
   }
 </style>
 
@@ -209,6 +225,86 @@
       "id": "subheading",
       "label": "Subheading",
       "default": "Whether you want vibration, simplicity, or something rechargeable, we've got your O"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_primary",
+      "label": "Primary color",
+      "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading color",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text color",
+      "default": "#6b7280"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Accent color",
+      "default": "#FFB700"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "color_primary_glow",
+      "label": "Primary glow color",
+      "default": "#a51b1b"
+    },
+    {
+      "type": "color",
+      "id": "color_primary_dark",
+      "label": "Primary dark color",
+      "default": "#6b0303"
+    },
+    {
+      "type": "header",
+      "content": "Text sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Subheading size",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text size",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
     }
   ],
   "blocks": [
@@ -244,10 +340,16 @@
           "label": "Category link"
         },
         {
-          "type": "text",
-          "id": "bg_gradient",
-          "label": "Background gradient CSS",
-          "default": "linear-gradient(135deg, #f3e8ff, #fce7f3)"
+          "type": "color",
+          "id": "bg_color_start",
+          "label": "Background gradient start",
+          "default": "#f3e8ff"
+        },
+        {
+          "type": "color",
+          "id": "bg_color_end",
+          "label": "Background gradient end",
+          "default": "#fce7f3"
         }
       ]
     }
@@ -256,9 +358,9 @@
     {
       "name": "Product Categories",
       "blocks": [
-        { "type": "category", "settings": { "title": "Vibrating Cock Rings", "description": "Shared pleasure for couples", "badge": "COUPLES' FAVORITE", "bg_gradient": "linear-gradient(135deg, #f3e8ff, #fce7f3)" } },
-        { "type": "category", "settings": { "title": "Rechargeable Cock Rings", "description": "Premium power, 60+ minutes of play", "bg_gradient": "linear-gradient(135deg, #eff6ff, #ecfeff)" } },
-        { "type": "category", "settings": { "title": "Non-Vibrating Cock Rings", "description": "Simple, stretchy, beginner-friendly", "badge": "BEST SELLERS", "bg_gradient": "linear-gradient(135deg, #fff7ed, #fefce8)" } }
+        { "type": "category", "settings": { "title": "Vibrating Cock Rings", "description": "Shared pleasure for couples", "badge": "COUPLES' FAVORITE", "bg_color_start": "#f3e8ff", "bg_color_end": "#fce7f3" } },
+        { "type": "category", "settings": { "title": "Rechargeable Cock Rings", "description": "Premium power, 60+ minutes of play", "bg_color_start": "#eff6ff", "bg_color_end": "#ecfeff" } },
+        { "type": "category", "settings": { "title": "Non-Vibrating Cock Rings", "description": "Simple, stretchy, beginner-friendly", "badge": "BEST SELLERS", "bg_color_start": "#fff7ed", "bg_color_end": "#fefce8" } }
       ]
     }
   ]

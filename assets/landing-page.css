@@ -1,32 +1,15 @@
 /* ============================================
    SCREAMING O LANDING PAGE - SHARED STYLES
-   For Shopify Aurora Theme
+   Structural & animation utilities only.
+   Colors are provided by each section's own
+   <style> block via Liquid schema settings.
    ============================================ */
-
-/* ---------- CSS Variables ---------- */
-:root {
-  --so-primary: #8d0404;
-  --so-primary-glow: #a51b1b;
-  --so-primary-dark: #6b0303;
-  --so-primary-light: #fef2f2;
-  --so-accent-yellow: #FFB700;
-  --so-accent-orange: #FF8C00;
-  --so-accent-green: #22c55e;
-  --so-bright-red: #dc2626;
-  --so-bright-red-glow: #ef4444;
-  --so-bright-red-light: #f87171;
-  --so-foreground: #1a1a2e;
-  --so-muted: #6b7280;
-  --so-border: #e5e7eb;
-  --so-card-bg: #ffffff;
-  --so-radius: 1.5rem;
-}
 
 /* ---------- Base Resets ---------- */
 .so-landing * { box-sizing: border-box; }
 .so-landing img { max-width: 100%; height: auto; }
 
-/* ---------- Utility Classes ---------- */
+/* ---------- Container ---------- */
 .so-container {
   width: 100%;
   max-width: 1200px;
@@ -34,6 +17,7 @@
   padding: 0 1rem;
 }
 
+/* ---------- Hover Lift ---------- */
 .so-hover-lift {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -42,6 +26,7 @@
   box-shadow: 0 20px 40px rgba(0,0,0,0.15);
 }
 
+/* ---------- Buttons ---------- */
 .so-btn {
   display: inline-flex;
   align-items: center;
@@ -56,7 +41,7 @@
 .so-btn:hover { transform: scale(1.05); }
 
 .so-btn--primary {
-  background: var(--so-accent-yellow);
+  background: #FFB700;
   color: #1a1a2e;
   border: 2px solid #1a1a2e;
   border-radius: 9999px;
@@ -66,11 +51,11 @@
   box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
 .so-btn--primary:hover {
-  background: var(--so-accent-orange);
+  background: #FF8C00;
 }
 
 .so-btn--secondary {
-  background: var(--so-primary);
+  background: #8d0404;
   color: #fff;
   border-radius: 9999px;
   padding: 0.875rem 2rem;
@@ -79,12 +64,12 @@
   box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
 .so-btn--secondary:hover {
-  background: var(--so-primary-dark);
+  background: #6b0303;
 }
 
 .so-btn--white {
   background: #fff;
-  color: var(--so-primary);
+  color: #8d0404;
   border-radius: 9999px;
   padding: 0.875rem 2rem;
   font-size: 1rem;
@@ -92,13 +77,13 @@
   box-shadow: 0 10px 25px rgba(0,0,0,0.15);
 }
 .so-btn--white:hover {
-  background: var(--so-accent-yellow);
+  background: #FFB700;
   color: #1a1a2e;
 }
 
 .so-btn--outline {
   background: rgba(255,255,255,0.9);
-  color: var(--so-primary);
+  color: #8d0404;
   border: 3px solid #fff;
   border-radius: 9999px;
   padding: 0.875rem 2rem;
@@ -125,15 +110,12 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
 /* ---------- Card ---------- */
 .so-card {
-  background: var(--so-card-bg);
-  border-radius: var(--so-radius);
+  border-radius: 1.5rem;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
 }
 
 /* ---------- Stars ---------- */
@@ -144,26 +126,8 @@
 .so-stars svg {
   width: 1rem;
   height: 1rem;
-  fill: var(--so-accent-yellow);
-  color: var(--so-accent-yellow);
-}
-
-/* ---------- Section Heading ---------- */
-.so-section-heading {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-.so-section-heading h2 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.1;
-  margin: 0 0 0.75rem;
-}
-.so-section-heading p {
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  color: var(--so-muted);
-  max-width: 640px;
-  margin: 0 auto;
+  fill: #FFB700;
+  color: #FFB700;
 }
 
 /* ---------- Scroll Reveal Animation ---------- */
@@ -274,10 +238,10 @@
   font-size: 1.125rem;
   font-weight: 700;
   text-align: left;
-  color: var(--so-foreground);
+  color: #1a1a2e;
   transition: color 0.3s;
 }
-.so-accordion-trigger:hover { color: var(--so-primary); }
+.so-accordion-trigger:hover { color: #8d0404; }
 .so-accordion-trigger svg {
   width: 1.25rem;
   height: 1.25rem;
@@ -297,7 +261,7 @@
   padding-bottom: 1.25rem;
 }
 .so-accordion-content p {
-  color: var(--so-muted);
+  color: #6b7280;
   font-size: 1rem;
   line-height: 1.7;
 }

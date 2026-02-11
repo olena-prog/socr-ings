@@ -3,117 +3,119 @@
   Horizontal-scrolling product carousel on a gradient background
 {% endcomment %}
 
-<section class="so-bestsellers">
-  <div class="so-bestsellers__glow so-bestsellers__glow--tr"></div>
-  <div class="so-bestsellers__glow so-bestsellers__glow--bl"></div>
+<div id="so-bestsellers-{{ section.id }}">
+  <section class="so-bestsellers">
+    <div class="so-bestsellers__glow so-bestsellers__glow--tr"></div>
+    <div class="so-bestsellers__glow so-bestsellers__glow--bl"></div>
 
-  <div class="so-container so-bestsellers__wrap">
-    <!-- Heading -->
-    <div class="so-bestsellers__heading so-reveal">
-      <div class="so-bestsellers__badge so-float">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-        Best Sellers
+    <div class="so-container so-bestsellers__wrap">
+      <!-- Heading -->
+      <div class="so-bestsellers__heading so-reveal">
+        <div class="so-bestsellers__badge so-float">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          Best Sellers
+        </div>
+        <h2>{{ section.settings.heading | default: 'Fan Favorites' }}</h2>
+        <p>{{ section.settings.subheading | default: 'Join thousands who&#39;ve already found their perfect ring' }}</p>
       </div>
-      <h2>{{ section.settings.heading | default: 'Fan Favorites' }}</h2>
-      <p>{{ section.settings.subheading | default: 'Join thousands who\'ve already found their perfect ring' }}</p>
-    </div>
 
-    <!-- Carousel -->
-    <div class="so-carousel so-reveal" data-delay="200">
-      <div class="so-carousel-track so-bestsellers__track">
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'product_card' -%}
-            <div class="so-bestsellers__card so-card so-hover-lift" {{ block.shopify_attributes }}>
-              {%- if block.settings.badge != blank -%}
-                <span class="so-bestsellers__card-badge">{{ block.settings.badge }}</span>
-              {%- endif -%}
-
-              <div class="so-bestsellers__card-img">
-                {%- if block.settings.image != blank -%}
-                  <img
-                    src="{{ block.settings.image | image_url: width: 600 }}"
-                    alt="{{ block.settings.name }}"
-                    loading="lazy"
-                    width="300"
-                    height="300"
-                  />
-                {%- else -%}
-                  <div class="so-bestsellers__placeholder">
-                    <span>💍</span>
-                  </div>
+      <!-- Carousel -->
+      <div class="so-carousel so-reveal" data-delay="200">
+        <div class="so-carousel-track so-bestsellers__track">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'product_card' -%}
+              <div class="so-bestsellers__card so-card so-hover-lift" {{ block.shopify_attributes }}>
+                {%- if block.settings.badge != blank -%}
+                  <span class="so-bestsellers__card-badge">{{ block.settings.badge }}</span>
                 {%- endif -%}
+
+                <div class="so-bestsellers__card-img">
+                  {%- if block.settings.image != blank -%}
+                    <img
+                      src="{{ block.settings.image | image_url: width: 600 }}"
+                      alt="{{ block.settings.name }}"
+                      loading="lazy"
+                      width="{{ block.settings.image.width }}"
+                      height="{{ block.settings.image.height }}"
+                    />
+                  {%- else -%}
+                    <div class="so-bestsellers__placeholder">
+                      <span>💍</span>
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                <div class="so-bestsellers__card-stars so-stars">
+                  {% for i in (1..5) %}
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  {% endfor %}
+                </div>
+
+                <h3 class="so-bestsellers__card-name">{{ block.settings.name }}</h3>
+                <p class="so-bestsellers__card-price">{{ block.settings.price }}</p>
+
+                <a href="{{ block.settings.link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--secondary so-bestsellers__card-btn">
+                  Add to Cart
+                </a>
               </div>
-
-              <div class="so-bestsellers__card-stars so-stars">
-                {% for i in (1..5) %}
-                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                {% endfor %}
-              </div>
-
-              <h3 class="so-bestsellers__card-name">{{ block.settings.name }}</h3>
-              <p class="so-bestsellers__card-price">{{ block.settings.price }}</p>
-
-              <a href="{{ block.settings.link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--secondary so-bestsellers__card-btn">
-                Add to Cart
-              </a>
-            </div>
-          {%- endif -%}
-        {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
       </div>
+
+      <div class="so-bestsellers__swipe-hint">← Swipe to see more →</div>
+
+      <!-- View All -->
+      {%- if section.settings.view_all_link != blank -%}
+        <div class="so-bestsellers__view-all so-reveal" data-delay="300">
+          <a href="{{ section.settings.view_all_link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--white so-btn--lg">
+            {{ section.settings.view_all_text | default: 'View All Best Sellers' }}
+          </a>
+        </div>
+      {%- endif -%}
     </div>
-
-    <div class="so-bestsellers__swipe-hint">← Swipe to see more →</div>
-
-    <!-- View All -->
-    {%- if section.settings.view_all_link != blank -%}
-      <div class="so-bestsellers__view-all so-reveal" data-delay="300">
-        <a href="{{ section.settings.view_all_link }}" target="_blank" rel="noopener noreferrer" class="so-btn so-btn--white so-btn--lg">
-          {{ section.settings.view_all_text | default: 'View All Best Sellers' }}
-        </a>
-      </div>
-    {%- endif -%}
-  </div>
-</section>
+  </section>
+</div>
 
 <style>
-  .so-bestsellers {
+  #so-bestsellers-{{ section.id }} .so-bestsellers {
     padding: 3rem 0 4rem;
-    background: linear-gradient(135deg, var(--so-primary), var(--so-primary-glow), var(--so-primary-dark));
+    background: linear-gradient(135deg, {{ section.settings.color_primary }}, {{ section.settings.color_primary_glow }}, {{ section.settings.color_primary_dark }});
     position: relative;
     overflow: hidden;
   }
-  .so-bestsellers__glow {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__glow {
     position: absolute;
     border-radius: 50%;
     filter: blur(60px);
     pointer-events: none;
   }
-  .so-bestsellers__glow--tr { top: 2.5rem; right: 2.5rem; width: 10rem; height: 10rem; background: rgba(255,255,255,0.1); }
-  .so-bestsellers__glow--bl { bottom: 5rem; left: 2.5rem; width: 15rem; height: 15rem; background: rgba(255,255,255,0.05); }
+  #so-bestsellers-{{ section.id }} .so-bestsellers__glow--tr { top: 2.5rem; right: 2.5rem; width: 10rem; height: 10rem; background: rgba(255,255,255,0.1); }
+  #so-bestsellers-{{ section.id }} .so-bestsellers__glow--bl { bottom: 5rem; left: 2.5rem; width: 15rem; height: 15rem; background: rgba(255,255,255,0.05); }
 
-  .so-bestsellers__heading {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__heading {
     text-align: center;
     margin-bottom: 2rem;
   }
-  .so-bestsellers__heading h2 {
-    font-size: clamp(2rem, 5vw, 3.75rem);
+  #so-bestsellers-{{ section.id }} .so-bestsellers__heading h2 {
+    font-size: clamp(calc({{ section.settings.heading_size }}px * 0.5), 5vw, {{ section.settings.heading_size }}px);
     font-weight: 800;
     color: #fff;
     margin: 0 0 0.5rem;
     line-height: 1.1;
   }
-  .so-bestsellers__heading p {
-    font-size: clamp(1rem, 2vw, 1.25rem);
+  #so-bestsellers-{{ section.id }} .so-bestsellers__heading p {
+    font-size: clamp(calc({{ section.settings.subheading_size }}px * 0.5), 2.5vw, {{ section.settings.subheading_size }}px);
     color: rgba(255,255,255,0.9);
     max-width: 40rem;
     margin: 0 auto;
   }
-  .so-bestsellers__badge {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__badge {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     background: #fff;
-    color: var(--so-primary);
+    color: {{ section.settings.color_primary }};
     padding: 0.625rem 1.25rem;
     border-radius: 9999px;
     font-size: 0.875rem;
@@ -125,7 +127,7 @@
   }
 
   /* Card */
-  .so-bestsellers__card {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__card {
     position: relative;
     padding: 1rem;
     border-radius: 1.5rem;
@@ -134,20 +136,20 @@
     flex-direction: column;
     align-items: center;
   }
-  .so-bestsellers__card-badge {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__card-badge {
     position: absolute;
     top: 1rem;
     right: 1rem;
     z-index: 10;
-    background: var(--so-accent-yellow);
-    color: #1a1a2e;
+    background: {{ section.settings.color_accent }};
+    color: {{ section.settings.color_heading }};
     padding: 0.25rem 0.75rem;
     border-radius: 9999px;
     font-size: 0.6875rem;
     font-weight: 800;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   }
-  .so-bestsellers__card-img {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__card-img {
     aspect-ratio: 1;
     width: 100%;
     background: linear-gradient(135deg, rgba(141,4,4,0.05), #fff);
@@ -159,59 +161,59 @@
     justify-content: center;
     transition: transform 0.3s;
   }
-  .so-bestsellers__card:hover .so-bestsellers__card-img {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__card:hover .so-bestsellers__card-img {
     transform: scale(1.05);
   }
-  .so-bestsellers__card-img img {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__card-img img {
     width: 100%;
     height: 100%;
     object-fit: contain;
   }
-  .so-bestsellers__placeholder {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__placeholder {
     text-align: center;
   }
-  .so-bestsellers__placeholder span { font-size: 3rem; }
-  .so-bestsellers__card-stars {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__placeholder span { font-size: 3rem; }
+  #so-bestsellers-{{ section.id }} .so-bestsellers__card-stars {
     margin-bottom: 0.75rem;
     justify-content: center;
   }
-  .so-bestsellers__card-name {
-    font-size: 1.125rem;
+  #so-bestsellers-{{ section.id }} .so-bestsellers__card-name {
+    font-size: clamp(calc({{ section.settings.body_size }}px * 0.5), 2vw, {{ section.settings.body_size }}px);
     font-weight: 800;
     text-align: center;
     margin: 0 0 0.5rem;
-    color: var(--so-foreground);
+    color: {{ section.settings.color_heading }};
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .so-bestsellers__card-price {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__card-price {
     font-size: 1.5rem;
     font-weight: 800;
-    color: var(--so-primary);
+    color: {{ section.settings.color_primary }};
     text-align: center;
     margin: 0 0 1rem;
   }
-  .so-bestsellers__card-btn {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__card-btn {
     width: 100%;
     text-align: center;
   }
-  .so-bestsellers__card-btn:hover {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__card-btn:hover {
     box-shadow: 0 10px 25px rgba(0,0,0,0.15);
   }
 
-  .so-bestsellers__swipe-hint {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__swipe-hint {
     text-align: center;
     margin-top: 1.5rem;
     color: rgba(255,255,255,0.8);
     font-size: 0.875rem;
   }
   @media (min-width: 1024px) {
-    .so-bestsellers__swipe-hint { display: none; }
+    #so-bestsellers-{{ section.id }} .so-bestsellers__swipe-hint { display: none; }
   }
 
-  .so-bestsellers__view-all {
+  #so-bestsellers-{{ section.id }} .so-bestsellers__view-all {
     display: flex;
     justify-content: center;
     margin-top: 2rem;
@@ -246,6 +248,86 @@
       "id": "view_all_text",
       "label": "View all button text",
       "default": "View All Best Sellers"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_primary",
+      "label": "Primary color",
+      "default": "#8d0404"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading color",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text color",
+      "default": "#6b7280"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Accent color",
+      "default": "#FFB700"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "color_primary_glow",
+      "label": "Primary glow color",
+      "default": "#a51b1b"
+    },
+    {
+      "type": "color",
+      "id": "color_primary_dark",
+      "label": "Primary dark color",
+      "default": "#6b0303"
+    },
+    {
+      "type": "header",
+      "content": "Text sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Subheading size",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Body text size",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "default": 18,
+      "unit": "px"
     }
   ],
   "blocks": [
